@@ -1,0 +1,33 @@
+{
+  "name": "timesmkt3",
+  "version": "4.5.4",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "render-ad": "node scripts/render-ad.js",
+    "pipeline:worker": "node pipeline/worker.js",
+    "pipeline:run": "node pipeline/orchestrator.js --file pipeline/payloads/coldbrew_demo.json",
+    "pipeline:run:payload": "node pipeline/orchestrator.js --payload",
+    "campaign-import:scan": "node scripts/campaign-import-worker.js scan",
+    "campaign-import:cancel": "node scripts/campaign-import-worker.js cancel",
+    "campaign-import:clean": "node scripts/campaign-import-worker.js clean-imports",
+    "media:status": "node -e \"require('./media/providers').printStatus()\"",
+    "bot": "node telegram/bot.js",
+    "check:syntax": "find scripts pipeline telegram media -type f \\( -name '*.js' -o -name '*.cjs' \\) -print0 | xargs -0 -n1 node --check",
+    "test": "node --test test/*.test.js",
+    "ui": "TIMESMKT3_UI_PORT=5177 node ui/server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.99.1",
+    "@tavily/core": "^0.7.2",
+    "bullmq": "^5.71.0",
+    "dotenv": "^16.6.1",
+    "grammy": "^1.41.1",
+    "ioredis": "^5.10.0",
+    "playwright": "^1.58.2"
+  }
+}
