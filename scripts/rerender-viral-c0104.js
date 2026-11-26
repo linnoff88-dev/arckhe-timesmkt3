@@ -10,10 +10,10 @@ const { execFileSync } = require('child_process');
 const projectRoot = path.resolve(__dirname, '..');
 const { renderSlidePNG, resolvePreset, closeBrowser } = require(path.join(projectRoot, 'pipeline/render-slide-png'));
 
-const outputDir = 'prj/inema/outputs/c0104-dia_das_maes_presente';
+const outputDir = 'prj/ARCKHÉ/outputs/c0104-dia_das_maes_presente';
 const viralDir = path.join(projectRoot, outputDir, 'viral');
 const imgsDir = path.join(projectRoot, outputDir, 'imgs');
-const stylePreset = 'inema_hightech';
+const stylePreset = 'ARCKHÉ_hightech';
 const slideTemplate = 'viral';
 const renderScript = path.join(projectRoot, 'pipeline/render-video-ffmpeg.js');
 
@@ -22,7 +22,7 @@ const preset = resolvePreset(stylePreset, styleDictPath);
 
 // bgImages mesma lógica do worker
 const imgExts = ['.jpg', '.jpeg', '.png', '.webp'];
-const skipPatterns = /banner|logo_|oficial_|badge_|stats_|apresenta|convite|_texto|texto_|_text|clean_|semcoroa|interno_|premium_|inema_.*v\d|classico|gold_/i;
+const skipPatterns = /banner|logo_|oficial_|badge_|stats_|apresenta|convite|_texto|texto_|_text|clean_|semcoroa|interno_|premium_|ARCKHÉ_.*v\d|classico|gold_/i;
 const skipDirs = ['logo', 'logos', 'brand', 'icons'];
 
 function collectImages(dir) {

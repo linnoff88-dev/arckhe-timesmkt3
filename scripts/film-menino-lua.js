@@ -13,7 +13,7 @@
  *
  * Se total > 180s, comprime durations proporcionalmente.
  *
- * Output: prj/inema/revistas/menino_na_lua/film.mp4
+ * Output: prj/ARCKHÉ/revistas/menino_na_lua/film.mp4
  */
 
 const fs = require('fs');
@@ -21,7 +21,7 @@ const path = require('path');
 const { execFileSync } = require('child_process');
 
 const PROJECT_ROOT = path.resolve(__dirname, '..');
-const REVISTA_DIR = path.join(PROJECT_ROOT, 'prj/inema/revistas/menino_na_lua');
+const REVISTA_DIR = path.join(PROJECT_ROOT, 'prj/ARCKHÉ/revistas/menino_na_lua');
 const STORYBOARD = path.join(REVISTA_DIR, 'storyboard.json');
 const QUADROS_DIR = path.join(REVISTA_DIR, 'quadros');
 const AUDIO_DIR = path.join(REVISTA_DIR, 'audio');

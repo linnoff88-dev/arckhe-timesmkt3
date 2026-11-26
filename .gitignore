@@ -42,10 +42,10 @@ tavily_results*.json
 # Manter README de estrutura visível no clone
 !prj/README.md
 
-# Demo INEMA: só knowledge/*.md (sem assets/outputs)
-!prj/inema/
-!prj/inema/knowledge/
-!prj/inema/knowledge/*.md
+# Demo ARCKHÉ: só knowledge/*.md (sem assets/outputs)
+!prj/ARCKHÉ/
+!prj/ARCKHÉ/knowledge/
+!prj/ARCKHÉ/knowledge/*.md
 
 # Logs locais (não versionar)
 logs/

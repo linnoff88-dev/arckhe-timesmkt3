@@ -9,9 +9,9 @@
 
 const path = require('path');
 const fs = require('fs');
-const { generateImage } = require('../pipeline/generate-image-inemaimg');
+const { generateImage } = require('../pipeline/generate-image-ARCKHÉimg');
 
-const REVISTA_DIR = path.resolve(__dirname, '..', 'prj/inema/revistas/menino_na_lua');
+const REVISTA_DIR = path.resolve(__dirname, '..', 'prj/ARCKHÉ/revistas/menino_na_lua');
 const REFS_DIR = path.join(REVISTA_DIR, 'refs');
 const STYLE = "vintage 1960s comic book illustration, halftone dots texture, bold ink outlines, limited color palette (cream paper, faded cyan, warm orange-red), retro silver-age comics aesthetic";
 
@@ -34,7 +34,7 @@ const REFS = [
 
 (async () => {
   fs.mkdirSync(REFS_DIR, { recursive: true });
-  process.env.INEMAIMG_QUALITY = 'high'; // refs em alta qualidade pra serem fortes na hora de condicionar
+  process.env.ARCKHÉIMG_QUALITY = 'high'; // refs em alta qualidade pra serem fortes na hora de condicionar
   for (const ref of REFS) {
     const out = path.join(REFS_DIR, `ref_${ref.id}.jpg`);
     if (fs.existsSync(out)) {

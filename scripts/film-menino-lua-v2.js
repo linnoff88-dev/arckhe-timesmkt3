@@ -8,7 +8,7 @@
  *   - Music bed sob narraçêo (volume baixo, mood emocional)
  *   - SFX simples em momentos chave (whoosh igniçêo, hatch, gentle chime alien)
  *
- * Output: prj/inema/revistas/menino_na_lua/film_v3.mp4
+ * Output: prj/ARCKHÉ/revistas/menino_na_lua/film_v3.mp4
  */
 
 const fs = require('fs');
@@ -16,12 +16,12 @@ const path = require('path');
 const { execFileSync } = require('child_process');
 
 const PROJECT_ROOT = path.resolve(__dirname, '..');
-const REVISTA_DIR = path.join(PROJECT_ROOT, 'prj/inema/revistas/menino_na_lua');
+const REVISTA_DIR = path.join(PROJECT_ROOT, 'prj/ARCKHÉ/revistas/menino_na_lua');
 const STORYBOARD = path.join(REVISTA_DIR, 'storyboard.json');
 const QUADROS_DIR = path.join(REVISTA_DIR, 'quadros');
 const AUDIO_DIR = path.join(REVISTA_DIR, 'audio');
 const OUTPUT = path.join(REVISTA_DIR, 'film_v3.mp4');
-const MUSIC_TRACK = path.join(PROJECT_ROOT, 'prj/inema/assets/music/cta/freesound_523825_acoustic_guitar_nostalgic.mp3');
+const MUSIC_TRACK = path.join(PROJECT_ROOT, 'prj/ARCKHÉ/assets/music/cta/freesound_523825_acoustic_guitar_nostalgic.mp3');
 const MAX_DURATION = 180;
 const BUFFER_PER_FRAME = 0.30;
 const SILENCE_BETWEEN = 0.0;

@@ -15,7 +15,7 @@ const fs = require('fs');
 const path = require('path');
 
 const IMG_EXT = new Set(['.jpg', '.jpeg', '.png', '.webp']);
-const SKIP_PATTERNS = /banner|logo_|oficial_|badge_|stats_|apresenta|convite|_texto|texto_|_text|clean_|semcoroa|interno_|premium_|inema_.*v\d|classico|gold_|approved\.json/i;
+const SKIP_PATTERNS = /banner|logo_|oficial_|badge_|stats_|apresenta|convite|_texto|texto_|_text|clean_|semcoroa|interno_|premium_|ARCKHÉ_.*v\d|classico|gold_|approved\.json/i;
 
 function listCleanImgs(imgsDir) {
   if (!fs.existsSync(imgsDir)) return [];

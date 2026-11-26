@@ -12,7 +12,7 @@ const fs = require('fs');
 const path = require('path');
 
 const PROJECT_ROOT = path.resolve(__dirname, '..');
-const OUTPUT_DIR = 'prj/inema/outputs/c0106-cinco_niveis_claude_code';
+const OUTPUT_DIR = 'prj/ARCKHÉ/outputs/c0106-cinco_niveis_claude_code';
 const TASK_NAME = 'c0106-cinco_niveis_claude_code';
 const NARRATOR = 'rachel';
 const TTS_PROVIDER = ''; // auto

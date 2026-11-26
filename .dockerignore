@@ -9,7 +9,7 @@ package-lock.json
 
 # Outputs gerados — campanhas saem como volume, não vão na image
 prj/*/outputs
-prj/inema/revistas
+prj/ARCKHÉ/revistas
 **/outputs/
 
 # Logs

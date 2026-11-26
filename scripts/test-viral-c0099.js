@@ -11,7 +11,7 @@ const { enqueueStage } = require('../pipeline/orchestrator');
   process.chdir(projectRoot);
 
   const taskName = 'c0099-dia_das_maes_2026';
-  const projectDir = 'prj/inema';
+  const projectDir = 'prj/ARCKHÉ';
   const outputDir = `${projectDir}/outputs/${taskName}`;
 
   const payload = {

@@ -6,8 +6,8 @@
  * Útil pra corrigir campanhas antigas sem regenerar via /rerun cleanplan.
  *
  * Uso:
- *   node scripts/fix-scene-plans-ads.js prj/inema/outputs/c0097-... [more dirs]
- *   node scripts/fix-scene-plans-ads.js --maes   # atalho: 5 campanhas mêes inema
+ *   node scripts/fix-scene-plans-ads.js prj/ARCKHÉ/outputs/c0097-... [more dirs]
+ *   node scripts/fix-scene-plans-ads.js --maes   # atalho: 5 campanhas mêes ARCKHÉ
  */
 
 const fs = require('fs');
@@ -17,11 +17,11 @@ const { sanitizeAdsImages } = require('../pipeline/sanitize-scene-plan-ads');
 const ROOT = path.resolve(__dirname, '..');
 
 const MAES_SHORTCUT = [
-  'prj/inema/outputs/c0097-dia_das_maes_2026',
-  'prj/inema/outputs/c0098-dias_das_maes_2026',
-  'prj/inema/outputs/c0099-dia_das_maes_2026',
-  'prj/inema/outputs/c0100-dia_das_maes_2026',
-  'prj/inema/outputs/c0101-dia_das_maes_2026',
+  'prj/ARCKHÉ/outputs/c0097-dia_das_maes_2026',
+  'prj/ARCKHÉ/outputs/c0098-dias_das_maes_2026',
+  'prj/ARCKHÉ/outputs/c0099-dia_das_maes_2026',
+  'prj/ARCKHÉ/outputs/c0100-dia_das_maes_2026',
+  'prj/ARCKHÉ/outputs/c0101-dia_das_maes_2026',
 ];
 
 function findScenePlans(campaignDir) {

@@ -9,10 +9,10 @@ O sistema pesquisa, cria narrativa, gera imagens, produz vêÂ­deos, adapta c
 | Repo | FunêÂ§êÂ£o | UI |
 |---|---|---|
 | **timesmkt3** (este) | Bot Telegram + orchestrator + 5-stage pipeline + workers + UI IMKT3 (read-only) | `:5178` |
-| [**mkvideos**](https://github.com/inematds/mkvideos) (`~/projetos/mkvideos`) | Factory standalone de vêÂ­deos autorais (CriaProf, GERTRAN, DarkStory, Storytree, etc) | `:5278` |
-| inemaimg (daemon FastAPI) | GeraêÂ§êÂ£o de imagem multi-modelo (FLUX/Qwen/ERNIE) | `:8000` |
+| [**mkvideos**](https://github.com/linnoff88-dev/mkvideos) (`~/projetos/mkvideos`) | Factory standalone de vêÂ­deos autorais (CriaProf, GERTRAN, DarkStory, Storytree, etc) | `:5278` |
+| ARCKHÉimg (daemon FastAPI) | GeraêÂ§êÂ£o de imagem multi-modelo (FLUX/Qwen/ERNIE) | `:8000` |
 | Chatterbox (daemon TTS) | TTS local (rachel/bella) | `:7860` |
-| inemavox (proxy Freesound) | Library de mêÂºsica/SFX | `:8010` |
+| ARCKHÉvox (proxy Freesound) | Library de mêÂºsica/SFX | `:8010` |
 
 Os vêÂ­deos autorais (criaprof, gertran, darkstory, storytree) **vivem agora em mkvideos**, nêÂ£o mais aqui. Este repo se concentra em **bot + orchestrator + workers + campanhas**.
 
@@ -32,13 +32,13 @@ Caminho recomendado pra VPS ou clone fresh. Containeriza bot + worker + ui + red
 curl -fsSL https://get.docker.com | sh
 
 # 2. Clone o repo
-git clone -b feature/docker-setup git@github.com:inematds/timesmkt3.git
+git clone -b feature/docker-setup git@github.com:linnoff88-dev/timesmkt3.git
 cd timesmkt3
 
 # 3. Setup interativo ê¢â¬â cria .env, builda image, valida
 ./setup full
 
-# 4. Crie um projeto (copia o demo INEMA como base)
+# 4. Crie um projeto (copia o demo ARCKHÉ como base)
 ./setup new minha-marca
 nano prj/minha-marca/knowledge/brand_identity.md   # edita pra sua marca
 nano prj/minha-marca/knowledge/product_campaign.md
@@ -58,10 +58,10 @@ UI fica em `http://<host>:5177`. Bot conecta no Telegram. Todos os comandos: `./
 | `full` | Build + .env wizard + doctor |
 | `start` / `stop` / `restart` | Controla a stack docker compose |
 | `logs [svc]` | Tail dos logs (svc: bot, worker, ui, redis) |
-| `new <slug>` | Cria novo projeto em `prj/<slug>/` a partir do demo INEMA |
+| `new <slug>` | Cria novo projeto em `prj/<slug>/` a partir do demo ARCKHÉ |
 | `smoke` | Roda 1 campanha demo end-to-end ê¢â¬â gasta crêÂ©ditos de API |
 
-**Demo INEMA bundled** ê¢â¬â `prj/inema/knowledge/` vem no repo como template (3 MDs reais do INEMA.CLUB). `./setup new <slug>` copia esses 3 MDs pra seu novo projeto, aêÂ­ vocêÂª edita. Sem demo, agentes nêÂ£o sobem.
+**Demo ARCKHÉ bundled** ê¢â¬â `prj/ARCKHÉ/knowledge/` vem no repo como template (3 MDs reais do ARCKHÉ AI). `./setup new <slug>` copia esses 3 MDs pra seu novo projeto, aêÂ­ vocêÂª edita. Sem demo, agentes nêÂ£o sobem.
 
 ### `.env` mêÂ­nimo
 
@@ -123,7 +123,7 @@ IMAGE_PROVIDER=brand           # ou: kie, pollinations, pexels
 ê¢âÅê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢âÂ¤
 ê¢ââ  STAGE 3 ê¢â¬â Video                                        ê¢ââ
 ê¢ââ  Quick: slideshow 10-20s (sempre roda)                  ê¢ââ
-ê¢ââ  Pro: 30-70s cinematografico (sob demanda)              ê¢ââ
+ê¢ââ  Pro: 30-70s cARCKHÉtografico (sob demanda)              ê¢ââ
 ê¢ââ    Narracao ê¢â â Photography Dir ê¢â â Scene Plan ê¢â â Render     ê¢ââ
 ê¢ââ  [APROVACAO]                                            ê¢ââ
 ê¢âÅê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢âÂ¤
@@ -417,7 +417,7 @@ timesmkt3/
 ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ worker-{ad-creative,video-pro,video-gatilhos,video-report}.js
 ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ render-video-ffmpeg.js       # Renderiza vêÂ­deo com ffmpeg
 ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ render-video.js              # Renderiza vêÂ­deo com Remotion
-ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ generate-image-{kie,pollinations,inemaimg,piramyd}.js
+ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ generate-image-{kie,pollinations,ARCKHÉimg,piramyd}.js
 ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ render-slide-png.js          # HTML ê¢â â PNG via Playwright
 ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ supabase-upload.js           # Upload para Supabase Storage
 ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ publish_now.js               # PublicaêÂ§êÂ£o genêÂ©rica em todas as plataformas
@@ -441,7 +441,7 @@ timesmkt3/
 ê¢ââê¢ââ¬ê¢ââ¬ CLAUDE.md                        # DocumentaêÂ§êÂ£o têÂ©cnica da arquitetura
 ```
 
-**Nota:** `prj/inema/videos/` (vêÂ­deos autorais) **nêÂ£o fica mais aqui** ê¢â¬â migrou pra `~/projetos/mkvideos/output/videos/`.
+**Nota:** `prj/ARCKHÉ/videos/` (vêÂ­deos autorais) **nêÂ£o fica mais aqui** ê¢â¬â migrou pra `~/projetos/mkvideos/output/videos/`.
 
 ---
 
@@ -481,7 +481,7 @@ Config       Atual         Opcoes
   Pro        nao            pro
   Narrador   rachel         rachel / bella / domi / antoni / josh / arnold
   Duracao    60s            30 / 60
-  Estilo     inema_hightech inema_hightech / 01_hero_film
+  Estilo     ARCKHÉ_hightech ARCKHÉ_hightech / 01_hero_film
   Dir.Foto   simples        simples / premium
   Scene plan simples        simples / premium
   Fundo quick escuro        escuro / blur
@@ -572,8 +572,8 @@ sim
 Outros exemplos:
 
 ```text
-fonte pasta prj/inema/imgs/site
-fonte screenshot https://inema.com.br https://app.inema.club
+fonte pasta prj/ARCKHÉ/imgs/site
+fonte screenshot https://ARCKHÉ.com.br https://app.ARCKHÉ AI
 fonte brand
 ```
 
@@ -806,10 +806,10 @@ node pipeline/orchestrator.js --file pipeline/payloads/coldbrew_demo.json
 
 ```bash
 # Dry run (sem publicar de verdade)
-node pipeline/publish_now.js prj/inema/outputs/pascoa_2026-04-20 --dry-run
+node pipeline/publish_now.js prj/ARCKHÉ/outputs/pascoa_2026-04-20 --dry-run
 
 # Publicar
-node pipeline/publish_now.js prj/inema/outputs/pascoa_2026-04-20
+node pipeline/publish_now.js prj/ARCKHÉ/outputs/pascoa_2026-04-20
 ```
 
 ### 7. Ver providers ativos

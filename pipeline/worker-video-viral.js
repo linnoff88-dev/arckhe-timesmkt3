@@ -196,7 +196,7 @@ function pickMusicTrack(projectRoot, projectDir) {
  */
 function loadCampaignContext(projectRoot, projectDir, outputDir) {
   const ctx = {
-    brand_pill: 'INEMA.CLUB',
+    brand_pill: 'ARCKHÉ AI',
     colors: ['#C87941', '#F5C87A', '#1A1A2E', '#FFFFFF'],
     mood: '',
     typography_mood: '',
@@ -294,7 +294,7 @@ function templateBiasGuidance(template) {
     return 'BIAS DE VISUAL_TYPE: maioria text_card com card_title curto e impactante. Use photo apenas em punch_hook. Foco no peso da palavra escrita.';
   }
   if (t === 'brand_film') {
-    return 'BIAS DE VISUAL_TYPE: maioria photo, texto minimal (só keyword). Atmosfera cinematográfica, deixa a imagem respirar.';
+    return 'BIAS DE VISUAL_TYPE: maioria photo, texto minimal (só keyword). Atmosfera cARCKHÉtográfica, deixa a imagem respirar.';
   }
   if (t === 'explainer') {
     return 'BIAS DE VISUAL_TYPE: 2-3 cenas list com list_items numerados (3 a 5 items cada). Use text_card pra contexto entre listas.';
@@ -438,8 +438,8 @@ Garanta que durations somem aproximadamente ${targetDuration}s. SOMENTE JSON, se
 async function generateViral(opts) {
   const {
     projectRoot, outputDir, projectDir, taskName,
-    stylePreset = 'inema_hightech',
-    ctaBrand = 'INEMA.CLUB', ctaAction = 'Acesse grátis',
+    stylePreset = 'ARCKHÉ_hightech',
+    ctaBrand = 'ARCKHÉ AI', ctaAction = 'Acesse grátis',
     videoAudio = 'narration',
     narrator = 'rachel',
     ttsProvider = 'auto',
@@ -458,7 +458,7 @@ async function generateViral(opts) {
   // ── Carrega contexto da campanha (brand_identity, creative_brief, copy) ──
   const ctx = loadCampaignContext(projectRoot, projectDir, outputDir);
   const brandForRender = {
-    pill_text: ctaBrand || ctx.brand_pill || 'INEMA.CLUB',
+    pill_text: ctaBrand || ctx.brand_pill || 'ARCKHÉ AI',
     colors: ctx.colors,
   };
 
@@ -552,7 +552,7 @@ async function generateViral(opts) {
 
   // ── Background images (mesmo filtro do gatilhos: imgs/ da campanha primeiro) ──
   const imgExts = ['.jpg', '.jpeg', '.png', '.webp'];
-  const skipPatterns = /banner|logo_|oficial_|badge_|stats_|apresenta|convite|_texto|texto_|_text|clean_|semcoroa|interno_|premium_|inema_.*v\d|classico|gold_/i;
+  const skipPatterns = /banner|logo_|oficial_|badge_|stats_|apresenta|convite|_texto|texto_|_text|clean_|semcoroa|interno_|premium_|ARCKHÉ_.*v\d|classico|gold_/i;
   const skipDirs = ['logo', 'logos', 'brand', 'icons'];
   const collectImages = (dir) => {
     if (!dir || !fs.existsSync(dir)) return [];
@@ -882,14 +882,14 @@ function createWorkerVideoViralHandler({ projectRoot, log, readBrandContext }) {
         const brandCtx = (readBrandContext ? readBrandContext(projectRoot, project_dir) : null) || {};
         ctaBrandName = brandCtx.brand || '';
       }
-      const ctaBrand = ctaBrandName ? `${ctaBrandName.toUpperCase()}.CLUB` : 'INEMA.CLUB';
+      const ctaBrand = ctaBrandName ? `${ctaBrandName.toUpperCase()}.CLUB` : 'ARCKHÉ AI';
 
       const result = await generateViral({
         projectRoot,
         outputDir: output_dir,
         projectDir: project_dir,
         taskName: task_name,
-        stylePreset: job.data.style_preset || 'inema_hightech',
+        stylePreset: job.data.style_preset || 'ARCKHÉ_hightech',
         videoAudio: job.data.video_audio || 'narration',
         narrator: job.data.narrator || 'rachel',
         ttsProvider: job.data.tts_provider || 'auto',

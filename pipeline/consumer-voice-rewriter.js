@@ -19,7 +19,7 @@
  *     pain: { pain_point, description, emotional_trigger, consumer_voice?, consumer_voice_subhead? },
  *     trend: { trend, detail, consumer_voice?, consumer_voice_subhead? },
  *     persona: 'filho adulto homenageando mêe',
- *     ctaBrand: 'INEMA.CLUB',
+ *     ctaBrand: 'ARCKHÉ AI',
  *     log,
  *   });
  */

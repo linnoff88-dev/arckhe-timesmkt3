@@ -3,7 +3,7 @@
  * build-revista-menino-lua.js
  *
  * Gera uma revista em quadrinhos estilo gibi antigo:
- *   1. Pra cada quadro do storyboard, gera imagem LIMPA via inemaimg.
+ *   1. Pra cada quadro do storyboard, gera imagem LIMPA via ARCKHÉimg.
  *   2. Compõe HTML com a imagem + caption box estilo vintage comics
  *      (texto sobreposto no topo OU rodapé do quadro).
  *   3. Renderiza PNG final via Playwright.
@@ -18,15 +18,15 @@
 
 const fs = require('fs');
 const path = require('path');
-const { generateImage } = require('../pipeline/generate-image-inemaimg');
+const { generateImage } = require('../pipeline/generate-image-ARCKHÉimg');
 const { verifyImage } = require('../pipeline/verify-image');
 const { chromium } = require('playwright');
 
-const REVISTA_DIR = path.resolve(__dirname, '..', 'prj/inema/revistas/menino_na_lua');
+const REVISTA_DIR = path.resolve(__dirname, '..', 'prj/ARCKHÉ/revistas/menino_na_lua');
 const STORYBOARD = path.join(REVISTA_DIR, 'storyboard.json');
 const IMGS_DIR = path.join(REVISTA_DIR, 'imgs');
 const QUADROS_DIR = path.join(REVISTA_DIR, 'quadros');
-const MODEL = process.env.INEMAIMG_MODEL || 'flux2-klein';
+const MODEL = process.env.ARCKHÉIMG_MODEL || 'flux2-klein';
 const VERIFY = process.env.SKIP_VERIFY !== '1';
 const MAX_RETRIES = parseInt(process.env.VERIFY_MAX_RETRIES || '2', 10);
 

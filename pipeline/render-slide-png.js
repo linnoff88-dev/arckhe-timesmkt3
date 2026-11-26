@@ -377,7 +377,7 @@ function viralSlide(scene, p, bgImage, w, h) {
   const accentGold = palette[1] || '#F5C87A';
   const dark = palette[2] || '#1A1A2E';
   const text = '#FFFFFF';
-  const pillText = (brand.pill_text || 'INEMA.CLUB').toUpperCase();
+  const pillText = (brand.pill_text || 'ARCKHÉ AI').toUpperCase();
   const sceneIdx = typeof scene.scene_index === 'number' ? scene.scene_index : null;
   const sceneTotal = typeof scene.scene_total === 'number' ? scene.scene_total : null;
 
@@ -472,7 +472,7 @@ function viralSlide(scene, p, bgImage, w, h) {
 // ─── CTA (shared, colors from preset) ───────────────────────────────────
 
 function ctaSlide(scene, p, bgImage, w, h) {
-  const brand = scene.cta_brand || 'INEMA.CLUB';
+  const brand = scene.cta_brand || 'ARCKHÉ AI';
   const action = scene.cta_action || '';
   const keyword = scene.keyword || '';
   const overlay = `background:radial-gradient(ellipse at center, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.8) 100%);`;
@@ -541,7 +541,7 @@ async function renderAllSlides(plan, preset, imagesDir, assetsDir, width, height
 
   // Filename patterns that indicate text/branding — skip these images.
   // API-generated images (`_generated_`) are clean by global rule and bypass this list.
-  const skipPatterns = /banner|logo_|oficial_|badge_|stats_|apresenta|convite|_texto|texto_|_text|clean_|semcoroa|interno_|premium_|inema_.*v\d|classico|gold_|_ad\.|_post\.|_story/i;
+  const skipPatterns = /banner|logo_|oficial_|badge_|stats_|apresenta|convite|_texto|texto_|_text|clean_|semcoroa|interno_|premium_|ARCKHÉ_.*v\d|classico|gold_|_ad\.|_post\.|_story/i;
   const generatedAllowlist = /_generated_\d+_/i;
 
   const collectImages = (dir) => {

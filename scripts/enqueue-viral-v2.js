@@ -15,7 +15,7 @@ const path = require('path');
 const { enqueueStage } = require('../pipeline/orchestrator');
 
 const PROJECT_ROOT = path.resolve(__dirname, '..');
-const PROJECT_DIR = 'prj/inema';
+const PROJECT_DIR = 'prj/ARCKHÉ';
 
 (async () => {
   process.chdir(PROJECT_ROOT);
