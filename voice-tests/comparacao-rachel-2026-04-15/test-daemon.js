@@ -4,7 +4,7 @@
  * - Chama generateSpeech 2× em sequência (Rachel, Bella)
  * - Mede tempo total (deve reaproveitar o modelo na 2ª chamada)
  * - Salva em audio/11-daemon-rachel.mp3 e audio/12-daemon-bella.mp3
- * - Valida que são equivalentes ao #09 e #10 gerados com subprocess
+ * - Valida que sêo equivalentes ao #09 e #10 gerados com subprocess
  */
 
 const path = require('path');
@@ -45,7 +45,7 @@ async function main() {
   if (r2 < r1) {
     console.log(`✅ 2ª chamada mais rápida (${r2}s < ${r1}s) — daemon reaproveitou modelo.`);
   } else {
-    console.log(`⚠️  2ª chamada não foi mais rápida (${r2}s vs ${r1}s) — verificar daemon.`);
+    console.log(`⚠️  2ª chamada nêo foi mais rápida (${r2}s vs ${r1}s) — verificar daemon.`);
   }
 }
 

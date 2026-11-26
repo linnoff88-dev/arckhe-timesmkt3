@@ -4,7 +4,7 @@
  * Vídeo curto com pegada de Reels/TikTok:
  * - bg image full-frame da campanha (estilo ad)
  * - text overlay grande com palavra-chave em punch hook (cena 1, 0-3s)
- * - narração TTS (default Chatterbox/auto)
+ * - narraçêo TTS (default Chatterbox/auto)
  * - música opcional (com ducking, controlado por flag music_enabled)
  * - captions opcionais (sentence-level baked no slide; word-timing salvo
  *   em caption_timing.json pra V2 com ASS karaoke ou Whisper)
@@ -12,7 +12,7 @@
  * Lê hooks de research_results.json (mesmo extrator do gatilhos) e gera
  * 1 vídeo por hook em viral/v01_<slug>/.
  *
- * V2 features (não nesse arquivo):
+ * V2 features (nêo nesse arquivo):
  * - Word-by-word caption via ASS karaoke
  * - Whisper post-TTS pra timing perfeito
  * - Pattern interrupts (zoom in/out, color shifts)
@@ -65,7 +65,7 @@ function slugify(str) {
 /**
  * Concatena N mp3s em um único arquivo, inserindo silêncio entre cada par.
  * (Cópia idêntica do gatilhos worker — manter funções locais por enquanto pra
- * não criar dependência circular. V2 pode extrair pra módulo audio-utils.js.)
+ * nêo criar dependência circular. V2 pode extrair pra módulo audio-utils.js.)
  */
 function concatPartsWithSilence(partFiles, silencesSec, outputFile) {
   const inputs = [];
@@ -102,7 +102,7 @@ function concatPartsWithSilence(partFiles, silencesSec, outputFile) {
 }
 
 /**
- * Mede duração de um mp3 via ffprobe.
+ * Mede duraçêo de um mp3 via ffprobe.
  */
 function probeDurationSec(mp3Path) {
   try {
@@ -118,7 +118,7 @@ function probeDurationSec(mp3Path) {
 
 /**
  * Estima word timing (V1) — proporcional ao length da palavra dentro da
- * sentença, sentenças proporcionais à duração total do áudio.
+ * sentença, sentenças proporcionais à duraçêo total do áudio.
  *
  * Espelha Phase 1.5 do worker-video-pro.js mas com granularidade word-level.
  *
@@ -130,7 +130,7 @@ function estimateWordTiming(scriptParts, sceneIds, audioDuration, silencesSec = 
     return { audioDuration, totalWords: 0, words: [] };
   }
 
-  // Estima duração de cada parte (sentença) proporcional ao word count.
+  // Estima duraçêo de cada parte (sentença) proporcional ao word count.
   // Reserva tempo pros silêncios entre partes.
   const totalSilence = silencesSec.reduce((s, x) => s + x, 0);
   const speakDuration = Math.max(0.01, audioDuration - totalSilence);
@@ -237,7 +237,7 @@ function loadCampaignContext(projectRoot, projectDir, outputDir) {
     }
   } catch {}
 
-  // copy/ — textos aprovados (referência de tom, não copia)
+  // copy/ — textos aprovados (referência de tom, nêo copia)
   try {
     const copyDir = path.resolve(projectRoot, outputDir, 'copy');
     if (fs.existsSync(copyDir)) {
@@ -288,7 +288,7 @@ function planSceneCount(targetSeconds) {
 function templateBiasGuidance(template) {
   const t = (template || 'viral').toLowerCase();
   if (t === 'data_story') {
-    return 'BIAS DE VISUAL_TYPE: 1 cena chart com chart_type "bar" e chart_data [{label,value}] (use research.trends como fonte; quando não houver numero, gere escala 10/8/6/4). Restante text_card com numeros e stats.';
+    return 'BIAS DE VISUAL_TYPE: 1 cena chart com chart_type "bar" e chart_data [{label,value}] (use research.trends como fonte; quando nêo houver numero, gere escala 10/8/6/4). Restante text_card com numeros e stats.';
   }
   if (t === 'narrativo') {
     return 'BIAS DE VISUAL_TYPE: maioria text_card com card_title curto e impactante. Use photo apenas em punch_hook. Foco no peso da palavra escrita.';
@@ -315,7 +315,7 @@ async function generateScenePlanLLM({
   const guidance = templateBiasGuidance(template);
 
   const arcGuide = ctx.narrative_arc.length > 0
-    ? `ARCO NARRATIVO DA CAMPANHA (referência de TOM, não copia literal):\n${ctx.narrative_arc.map((s, i) => `${i+1}. ${s}`).join('\n')}`
+    ? `ARCO NARRATIVO DA CAMPANHA (referência de TOM, nêo copia literal):\n${ctx.narrative_arc.map((s, i) => `${i+1}. ${s}`).join('\n')}`
     : '';
 
   const ctaGuide = ctx.approved_ctas.length > 0
@@ -323,7 +323,7 @@ async function generateScenePlanLLM({
     : '';
 
   const copyHint = ctx.copy_carousel_texts.length > 0
-    ? `TEXTOS DA CAMPANHA (referência de pegada, NÃO copia):\n${ctx.copy_carousel_texts.slice(0, 5).map((t) => typeof t === 'string' ? `- ${t}` : `- ${t.text || t.headline || JSON.stringify(t).slice(0, 100)}`).join('\n')}`
+    ? `TEXTOS DA CAMPANHA (referência de pegada, NêO copia):\n${ctx.copy_carousel_texts.slice(0, 5).map((t) => typeof t === 'string' ? `- ${t}` : `- ${t.text || t.headline || JSON.stringify(t).slice(0, 100)}`).join('\n')}`
     : '';
 
   const brandHint = ctx.brand_identity
@@ -333,7 +333,7 @@ async function generateScenePlanLLM({
   const prompt = `Você é um copywriter brasileiro especialista em copy de Reels/TikTok que viralizam.
 
 CAMPANHA: ${ctx.campaign_theme || 'campanha de marketing'}
-${ctx.positioning ? `POSICIONAMENTO: ${ctx.positioning.slice(0, 300)}\n` : ''}${ctx.emotional_hook ? `EMOÇÃO ALVO: ${ctx.emotional_hook.slice(0, 200)}\n` : ''}${ctx.mood ? `MOOD VISUAL: ${ctx.mood.slice(0, 200)}\n` : ''}${ctx.typography_mood ? `TIPOGRAFIA: ${ctx.typography_mood.slice(0, 200)}\n` : ''}
+${ctx.positioning ? `POSICIONAMENTO: ${ctx.positioning.slice(0, 300)}\n` : ''}${ctx.emotional_hook ? `EMOÇêO ALVO: ${ctx.emotional_hook.slice(0, 200)}\n` : ''}${ctx.mood ? `MOOD VISUAL: ${ctx.mood.slice(0, 200)}\n` : ''}${ctx.typography_mood ? `TIPOGRAFIA: ${ctx.typography_mood.slice(0, 200)}\n` : ''}
 ${brandHint}${arcGuide ? arcGuide + '\n\n' : ''}${copyHint ? copyHint + '\n\n' : ''}${ctaGuide ? ctaGuide + '\n\n' : ''}HOOK PRINCIPAL DESSE VÍDEO:
 "${hook}"
 (fonte: ${hookSource})
@@ -347,7 +347,7 @@ DADOS DE APOIO (já reescritos em voz do consumidor):
 TAREFA: Escreva um scene_plan JSON pra UM vídeo Reels vertical 9:16 de ~${targetDuration}s com ${sceneCount} cenas que:
 
 1. PRIMEIRA CENA = punch_hook (3-4s): keyword GIGANTE em uppercase 2-3 palavras impactantes, type "hook", visual_type "photo" (só a keyword sobre foto)
-2. CENAS DO MEIO (${sceneCount - 3} cenas): construa arco emocional — vulnerabilidade nomeada → contraste → revelação → prova. Use power words PT-BR: NUNCA, EXISTE, AINDA DÁ TEMPO, AGORA, HOJE, VOCÊ. Direct address (você/sua). Frases curtas, ritmo de Reels.
+2. CENAS DO MEIO (${sceneCount - 3} cenas): construa arco emocional — vulnerabilidade nomeada → contraste → revelaçêo → prova. Use power words PT-BR: NUNCA, EXISTE, AINDA DÁ TEMPO, AGORA, HOJE, VOCÊ. Direct address (você/sua). Frases curtas, ritmo de Reels.
 3. PENÚLTIMA CENA = cta (4-5s): visual_type "cta", cta_brand "${ctaBrand}", cta_action de um dos CTAs aprovados
 4. ÚLTIMA CENA = hold (3s): visual_type "cta" com cta_brand só, cta_action vazio
 
@@ -644,7 +644,7 @@ async function generateViral(opts) {
     }
 
     // ── Punch hook keyword fallback ──
-    const hookWords = h.hook.split(/\s+/).filter((w) => w.length > 3).slice(0, 2).join(' ').toUpperCase() || 'ATENÇÃO';
+    const hookWords = h.hook.split(/\s+/).filter((w) => w.length > 3).slice(0, 2).join(' ').toUpperCase() || 'ATENÇêO';
 
     // ── Scene plan: tenta LLM grounded (C+); fallback hardcoded se falhar ──
     let scenes = await generateScenePlanLLM({
@@ -715,7 +715,7 @@ async function generateViral(opts) {
     let captionTimingPath = null;
 
     if (wantsNarration) {
-      // Narração é construída a partir do narration.scene.narration (LLM já gerou).
+      // Narraçêo é construída a partir do narration.scene.narration (LLM já gerou).
       // Cenas hold (última, narration vazia) ficam silenciosas.
       const sceneNarrations = scenes.map((s, i) => ({
         idx: i,
@@ -779,7 +779,7 @@ async function generateViral(opts) {
       voice: wantsNarration ? narrator : null,
       narration_file: narrationFile,
       music: musicPath ? path.relative(projectRoot, musicPath) : null,
-      music_volume: musicPath ? 0.12 : 0,  // mais baixo que default (0.15) pra não competir com narração
+      music_volume: musicPath ? 0.12 : 0,  // mais baixo que default (0.15) pra nêo competir com narraçêo
       scenes,
     };
 
@@ -854,7 +854,7 @@ async function generateViral(opts) {
 /**
  * Factory que cria o handler BullMQ pra video_viral.
  * Espelha createWorkerVideoProHandler (worker-video-pro.js) mas mais enxuto —
- * tipo viral é determinístico, não invoca Claude pra scene plan.
+ * tipo viral é determinístico, nêo invoca Claude pra scene plan.
  */
 function createWorkerVideoViralHandler({ projectRoot, log, readBrandContext }) {
   return async function handleVideoViral(job) {

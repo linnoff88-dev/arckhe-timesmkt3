@@ -23,7 +23,7 @@ cd timesmkt3
 `./setup full`:
 
 1. Verifica se docker tá disponível.
-2. Cria `.env` a partir de `.env.example` se não existir, e pede pra você editar.
+2. Cria `.env` a partir de `.env.example` se nêo existir, e pede pra você editar.
 3. Roda `docker compose build` (~5-8 min na primeira vez).
 4. Roda `./setup doctor` no fim pra validar.
 
@@ -48,7 +48,7 @@ Pelo menos estas chaves precisam estar preenchidas:
 | `TELEGRAM_ALLOWED_CHAT_IDS` | Allowlist de chat IDs | Mande `/myid` pro @userinfobot |
 | `ELEVENLABS_API_KEY` **ou** `FISH_AUDIO_API_KEY` | TTS pra vídeo Pro/Quick | elevenlabs.io ou fish.audio |
 
-Opcionais por feature: `KIE_API_KEY` (image gen), `SUPABASE_URL`/`SUPABASE_SERVICE_ROLE_KEY` (publicação — desabilitada por default), `INSTAGRAM_*`/`YOUTUBE_*`/`THREADS_*` (publicação).
+Opcionais por feature: `KIE_API_KEY` (image gen), `SUPABASE_URL`/`SUPABASE_SERVICE_ROLE_KEY` (publicaçêo — desabilitada por default), `INSTAGRAM_*`/`YOUTUBE_*`/`THREADS_*` (publicaçêo).
 
 ### OpenRouter (opcional)
 
@@ -59,12 +59,12 @@ ANTHROPIC_API_KEY=<sua-chave-openrouter>
 ANTHROPIC_BASE_URL=https://openrouter.ai/api/v1
 ```
 
-A Claude CLI roteia tudo via OpenRouter. **Não é oficialmente testado** — pode haver drift de features (prompt caching, tool features novos). Use por sua conta.
+A Claude CLI roteia tudo via OpenRouter. **Nêo é oficialmente testado** — pode haver drift de features (prompt caching, tool features novos). Use por sua conta.
 
 ## Comandos do `setup`
 
 ```
-./setup doctor       Valida ambiente (read-only — não muda nada)
+./setup doctor       Valida ambiente (read-only — nêo muda nada)
 ./setup full         Build + .env wizard + doctor
 ./setup start        docker compose up -d
 ./setup stop         docker compose down (volumes preservados)
@@ -112,17 +112,17 @@ rm -rf logs prj/*/outputs   # limpa outputs no host se quiser
 
 ## Reverse proxy / TLS
 
-Setup **não** configura nginx/Caddy. UI fica direto na porta do host. Pra cloud com domínio:
+Setup **nêo** configura nginx/Caddy. UI fica direto na porta do host. Pra cloud com domínio:
 
 - Caddy / nginx no host com `proxy_pass http://localhost:5177`.
 - Cloudflare Tunnel apontando pra `localhost:5177`.
 - Caddy externo com TLS automático.
 
-Fora do escopo do setup pra evitar suporte de DNS/firewall/renovação de certificado.
+Fora do escopo do setup pra evitar suporte de DNS/firewall/renovaçêo de certificado.
 
 ## Convivência com PM2 local
 
-Se você tem `npx pm2 list` mostrando processos `timesmkt3-bot`/`worker`/`ui`/`tts-daemon` rodando, **não dá pra ter os dois ativos ao mesmo tempo**:
+Se você tem `npx pm2 list` mostrando processos `timesmkt3-bot`/`worker`/`ui`/`tts-daemon` rodando, **nêo dá pra ter os dois ativos ao mesmo tempo**:
 
 - Mesmo `TELEGRAM_BOT_TOKEN` → bot duplicado responde 2x no Telegram.
 - Mesmo `prj/` (bind mount no Docker, cwd no PM2) → race conditions em scene plans, approvals, JSON files.
@@ -153,7 +153,7 @@ npx pm2 unstartup     # se tinha auto-start no boot
 
 ## Resource limits
 
-Por default não tem `mem_limit`/`cpus` no compose — Docker compete livre com o host. Em VPS pequeno (2 vCPU/4 GB), worker pode levar a máquina inteira ao limite quando spawna múltiplos jobs.
+Por default nêo tem `mem_limit`/`cpus` no compose — Docker compete livre com o host. Em VPS pequeno (2 vCPU/4 GB), worker pode levar a máquina inteira ao limite quando spawna múltiplos jobs.
 
 `./setup doctor` avisa se host está abaixo do mínimo (2 vCPU, 4 GB). Pra forçar limite, adicione no `docker-compose.yml`:
 
@@ -166,7 +166,7 @@ worker:
 
 ## TTS local (Chatterbox VC) — opt-in
 
-O daemon Python do Chatterbox VC **não vem no Docker** por default (era complicado de container-izar e exigia GPU). Pra TTS, use ElevenLabs ou Fish Audio (cloud, ambos free tier). 
+O daemon Python do Chatterbox VC **nêo vem no Docker** por default (era complicado de container-izar e exigia GPU). Pra TTS, use ElevenLabs ou Fish Audio (cloud, ambos free tier). 
 
 Se quiser Chatterbox local, vai precisar setup separado fora do Docker — ver `media/python/` no repo.
 
@@ -178,10 +178,10 @@ Se quiser Chatterbox local, vai precisar setup separado fora do Docker — ver `
 
 **`Redis connection refused`** — service `redis` ainda subindo. `docker compose ps` mostra `(healthy)`. Aguarde 10s.
 
-**Bot não responde no Telegram** — `./setup logs bot`. Procura `Bot started`. Se ver `401 Unauthorized`, token errado. Se ver `Conflict: terminated by other getUpdates`, tem outro processo (PM2?) usando o mesmo token.
+**Bot nêo responde no Telegram** — `./setup logs bot`. Procura `Bot started`. Se ver `401 Unauthorized`, token errado. Se ver `Conflict: terminated by other getUpdates`, tem outro processo (PM2?) usando o mesmo token.
 
 **Worker travando** — `docker stats`. Se memória passar do limite do host, configure `mem_limit` (ver acima) ou aumente swap.
 
-**UI 502/connection refused** — service `ui` falhou ao subir. `./setup logs ui`. Verifique se `TIMESMKT3_UI_PORT` não tá em uso por outro processo do host (`ss -tlnp | grep 5177`).
+**UI 502/connection refused** — service `ui` falhou ao subir. `./setup logs ui`. Verifique se `TIMESMKT3_UI_PORT` nêo tá em uso por outro processo do host (`ss -tlnp | grep 5177`).
 
 **Claude CLI erro `not authenticated`** — `ANTHROPIC_API_KEY` faltando ou inválida no `.env`. Confirma com `./setup doctor`.

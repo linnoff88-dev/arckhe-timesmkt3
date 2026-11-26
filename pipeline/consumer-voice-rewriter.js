@@ -3,14 +3,14 @@
  *
  * Transforma textos analíticos do research_results.json (linguagem voltada pro
  * dono do marketing — "custo-benefício", "jornada híbrida", "64% dos consumidores")
- * em linguagem direta pro consumidor final ("você", emocional, sem jargão).
+ * em linguagem direta pro consumidor final ("você", emocional, sem jargêo).
  *
  * Estratégia em duas etapas:
  *   1. Se o entry já tem `consumer_voice` (vindo do research agent atualizado), retorna direto.
- *   2. Senão, chama `claude -p` reescrevendo no ângulo do hook + persona alvo.
+ *   2. Senêo, chama `claude -p` reescrevendo no ângulo do hook + persona alvo.
  *
  * Cache em memória por hash (hook + textos) — múltiplos gatilhos com mesmas dores
- * não disparam chamadas duplicadas.
+ * nêo disparam chamadas duplicadas.
  *
  * Uso:
  *   const { rewritePainTrend } = require('./consumer-voice-rewriter');
@@ -18,7 +18,7 @@
  *     hook: '...',
  *     pain: { pain_point, description, emotional_trigger, consumer_voice?, consumer_voice_subhead? },
  *     trend: { trend, detail, consumer_voice?, consumer_voice_subhead? },
- *     persona: 'filho adulto homenageando mãe',
+ *     persona: 'filho adulto homenageando mêe',
  *     ctaBrand: 'INEMA.CLUB',
  *     log,
  *   });
@@ -132,13 +132,13 @@ Reescreva esses dados em linguagem direta pro consumidor, mantendo o ângulo emo
 
 REGRAS:
 1. Use 2ª pessoa ("você", "sua", "seu") — NUNCA fale "consumidores", "clientes", "o mercado", "o público"
-2. Sem jargão de marketing ("custo-benefício", "jornada híbrida", "engajamento", "ROI")
+2. Sem jargêo de marketing ("custo-benefício", "jornada híbrida", "engajamento", "ROI")
 3. Sem porcentagens ou estatísticas brutas — traduza pra impacto humano ("mais gente como você", "muita gente sente isso")
 4. Tom emocional alinhado ao hook
 5. Cada campo curto: card (≤60 chars), body (≤110 chars)
 6. Português brasileiro natural, fala de gente
 
-RESPONDA APENAS COM JSON, sem markdown, sem explicação:
+RESPONDA APENAS COM JSON, sem markdown, sem explicaçêo:
 {
   "pain_card": "...",
   "pain_body": "...",

@@ -102,11 +102,11 @@ For **EVERY** entry in `consumer_motivations` and `industry_trends`, you MUST al
 | Field type | ❌ Marketer voice | ✅ Consumer voice |
 |---|---|---|
 | pain_point | "Custo-benefício e planejamento" | "Você quer dar algo que dure, mas sem estourar o orçamento" |
-| emotional_trigger | "64% dos consumidores escolhem por preço" | "Esse ano você quer mostrar valor, não só preço" |
+| emotional_trigger | "64% dos consumidores escolhem por preço" | "Esse ano você quer mostrar valor, nêo só preço" |
 | trend | "Jornada híbrida de consumo" | "Você pesquisa online, mas ainda quer sentir antes de comprar" |
 | trend detail | "Crescimento de 23% no segmento" | "Mais gente como você está fazendo essa escolha" |
 
-The `consumer_voice` field MUST be aligned with the campaign's target persona (filho que homenageia mãe, pai de primeira viagem, gestor de PME, etc — extract from `target_audience` if provided, or infer from the niche).
+The `consumer_voice` field MUST be aligned with the campaign's target persona (filho que homenageia mêe, pai de primeira viagem, gestor de PME, etc — extract from `target_audience` if provided, or infer from the niche).
 
 ---
 

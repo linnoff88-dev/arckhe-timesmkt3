@@ -46,7 +46,7 @@ const PROJECT_DIR = 'prj/inema';
     const outputsDir = path.join(PROJECT_ROOT, PROJECT_DIR, 'outputs');
     const matches = fs.readdirSync(outputsDir).filter((d) => d.startsWith(`${slug}-`));
     if (matches.length === 0) {
-      console.warn(`⚠ ${slug}: pasta não encontrada em outputs/, pulando`);
+      console.warn(`⚠ ${slug}: pasta nêo encontrada em outputs/, pulando`);
       continue;
     }
     const taskName = matches[0];

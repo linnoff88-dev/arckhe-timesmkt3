@@ -360,7 +360,7 @@ function brandFilmSlide(scene, p, bgImage, w, h) {
 //   - main content centralizado por visual_type
 //
 // Cores e fonts vêm do scene.brand (preenchido pelo worker a partir do
-// creative_brief.json). Fallback pra preset (p.primary etc) se não houver.
+// creative_brief.json). Fallback pra preset (p.primary etc) se nêo houver.
 // ═══════════════════════════════════════════════════════════════════════════
 
 function viralSlide(scene, p, bgImage, w, h) {

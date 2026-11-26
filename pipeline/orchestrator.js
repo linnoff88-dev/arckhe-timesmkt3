@@ -72,7 +72,7 @@ const AGENTS = [
   {
     name: 'video_viral',
     label: 'Video Viral',
-    dependencies: ['research_agent'],  // só precisa do research; ads/copy não exigidos
+    dependencies: ['research_agent'],  // só precisa do research; ads/copy nêo exigidos
     skippable: true,
     skipFlag: 'skip_video',
   },
@@ -159,7 +159,7 @@ function getRequestedVideoAgents(payload, options = {}) {
   if (payload.skip_image && wantQuick && !hasGeneratedAdAssets(payload, options)) {
     wantQuick = false;
   }
-  // Viral não depende de ads. Se user pediu só viral (sem quick/pro), não força quick.
+  // Viral nêo depende de ads. Se user pediu só viral (sem quick/pro), nêo força quick.
   if (wantViral && !wantPro && payload.video_quick === undefined && !payload.video_mode) {
     wantQuick = false;
   }
@@ -272,13 +272,13 @@ function buildFallbackResearchArtifacts(payload, sourceFolder) {
     source_assets: sourceAssets,
     summary: `Pesquisa simulada a partir do briefing e dos assets disponíveis para ${campaignLabel}.`,
     industry_trends: [
-      `Conteúdo orientado a ${campaignLabel} com foco em relevância prática e aplicação imediata.`,
+      `Conteúdo orientado a ${campaignLabel} com foco em relevância prática e aplicaçêo imediata.`,
       'Materiais visuais e narrativas curtas tendem a performar melhor em social.',
-      'A clareza do benefício e o CTA direto são mais importantes que volume de informação.',
+      'A clareza do benefício e o CTA direto sêo mais importantes que volume de informaçêo.',
     ],
     audience_insights: [
       `O público precisa entender rapidamente o valor central de ${campaignLabel}.`,
-      'Tom humano, claro e orientado a resultado reduz fricção na primeira interação.',
+      'Tom humano, claro e orientado a resultado reduz fricçêo na primeira interaçêo.',
       'Provas visuais, contexto real e consistência de marca aumentam confiança.',
     ],
     competitor_gaps: [
@@ -289,7 +289,7 @@ function buildFallbackResearchArtifacts(payload, sourceFolder) {
     emotional_hooks: [
       'clareza',
       'pertencimento',
-      'transformação prática',
+      'transformaçêo prática',
     ],
     winning_angles: [
       campaignBrief,
@@ -299,7 +299,7 @@ function buildFallbackResearchArtifacts(payload, sourceFolder) {
     content_topics: [
       `${campaignLabel} explicado de forma objetiva`,
       'prova visual do benefício',
-      'CTA orientado à ação',
+      'CTA orientado à açêo',
     ],
     keywords: [
       payload.task_name,
@@ -343,9 +343,9 @@ function buildFallbackResearchArtifacts(payload, sourceFolder) {
     visual_direction: {
       mood: 'premium, claro e direto',
       dominant_colors: ['#0D0D0D', '#0099FF'],
-      photography_style: sourceAssets.length > 0 ? 'usar assets reais disponíveis como base visual' : 'lifestyle e produto com composição limpa',
+      photography_style: sourceAssets.length > 0 ? 'usar assets reais disponíveis como base visual' : 'lifestyle e produto com composiçêo limpa',
       typography_mood: 'bold e legível',
-      key_visual_metaphor: 'transformação visível com benefício em destaque',
+      key_visual_metaphor: 'transformaçêo visível com benefício em destaque',
     },
     carousel_structure: {
       slide_1: {
@@ -382,7 +382,7 @@ function buildFallbackResearchArtifacts(payload, sourceFolder) {
       ],
       youtube: [
         `Explicar ${campaignLabel} com contexto`,
-        'Mostrar problema, solução e prova',
+        'Mostrar problema, soluçêo e prova',
         'Encerrar com CTA objetivo',
       ],
       threads: [
@@ -419,7 +419,7 @@ Pesquisa simulada porque \`skip_research\` foi ativado.
 ## Ângulo da Campanha
 ${campaignBrief}
 
-## Direção Visual
+## Direçêo Visual
 - Mood: ${creativeBrief.visual_direction.mood}
 - Fotografia: ${creativeBrief.visual_direction.photography_style}
 - Tipografia: ${creativeBrief.visual_direction.typography_mood}
@@ -728,8 +728,8 @@ async function enqueueJobs(payload) {
  * @param {object} payload - full campaign payload
  * @param {string[]} agentNames - list of agent names to enqueue (from STAGES)
  */
-// Guard: stages 4 (plataformas) e 5 (distribuição) estão desabilitadas globalmente
-// porque o sistema atual não publica. Bloqueia qualquer caminho que tente enfileirar
+// Guard: stages 4 (plataformas) e 5 (distribuiçêo) estêo desabilitadas globalmente
+// porque o sistema atual nêo publica. Bloqueia qualquer caminho que tente enfileirar
 // agentes dessas stages — auto-advance do monitor, /rerun manual, /loterun, CLI.
 // Pra reabilitar quando voltarmos a publicar, esvaziar este Set.
 const DISABLED_AGENTS = new Set([...PLATFORM_AGENTS, 'distribution_agent']);
@@ -737,7 +737,7 @@ const DISABLED_AGENTS = new Set([...PLATFORM_AGENTS, 'distribution_agent']);
 async function enqueueStage(payload, agentNames) {
   const blocked = agentNames.filter(a => DISABLED_AGENTS.has(a));
   if (blocked.length) {
-    console.log(`  [orchestrator] BLOCKED stages 4/5 agents: ${blocked.join(', ')} (sistema sem publicação)`);
+    console.log(`  [orchestrator] BLOCKED stages 4/5 agents: ${blocked.join(', ')} (sistema sem publicaçêo)`);
     agentNames = agentNames.filter(a => !DISABLED_AGENTS.has(a));
     if (agentNames.length === 0) {
       console.log('  [orchestrator] No remaining agents — skipping enqueue');

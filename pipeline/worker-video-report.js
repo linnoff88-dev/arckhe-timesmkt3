@@ -28,7 +28,7 @@ function deriveReportSubject(research, taskName, brand) {
   const audience = research.target_audience || research.niche || research.publico_alvo || '';
   if (audience && String(audience).trim()) return String(audience).trim();
 
-  // Humaniza task_name: c0099-dia_das_maes_2026 → "Dia das Mães 2026"
+  // Humaniza task_name: c0099-dia_das_maes_2026 → "Dia das Mêes 2026"
   if (taskName) {
     const cleaned = String(taskName).replace(/^c\d+[-_]/i, '').replace(/[_-]+/g, ' ').trim();
     if (cleaned) {
@@ -52,8 +52,8 @@ async function generateReport(opts) {
     videoAudio = 'narration', // 'narration' | 'none' | 'music'
     narrator = 'rachel',
     ttsProvider = 'auto',
-    consumerRewrite = true,    // reescreve pain/trend pro ângulo do consumidor (usa research consumer_voice se houver, senão claude -p)
-    consumerPersona = '',       // ex: "filho adulto homenageando mãe", "gestor de PME"
+    consumerRewrite = true,    // reescreve pain/trend pro ângulo do consumidor (usa research consumer_voice se houver, senêo claude -p)
+    consumerPersona = '',       // ex: "filho adulto homenageando mêe", "gestor de PME"
     log,
   } = opts;
 
@@ -137,10 +137,10 @@ async function generateReport(opts) {
   const reportSubject = reportSubject0;
   scenes.push({
     id: 'title_00', type: 'title', visual_type: 'text_card',
-    keyword: 'ANÁLISE DE CONEXÃO', duration: 4,
-    card_title: `Análise da Conexão Report com ${reportSubject}`,
+    keyword: 'ANÁLISE DE CONEXêO', duration: 4,
+    card_title: `Análise da Conexêo Report com ${reportSubject}`,
     card_body: `Estudo de mercado e oportunidades para ${brand}`,
-    narration: `Análise da conexão report com ${reportSubject}.`,
+    narration: `Análise da conexêo report com ${reportSubject}.`,
   });
 
   // ── Scene 1: Hook — grab attention with consumer-voice trend ───────
@@ -212,7 +212,7 @@ async function generateReport(opts) {
     scenes.push({
       id: 'advantage_01', type: 'insight', visual_type: 'text_card',
       keyword: 'SUA VANTAGEM', duration: 6,
-      card_title: `O que ${compName} não oferece`,
+      card_title: `O que ${compName} nêo oferece`,
       card_body: gap,
       narration: `${compName} ${gap}`,
     });
@@ -222,7 +222,7 @@ async function generateReport(opts) {
   if (r.angles?.length > 0) {
     scenes.push({
       id: 'solution_01', type: 'solution', visual_type: 'list',
-      keyword: 'A SOLUÇÃO', duration: 8,
+      keyword: 'A SOLUÇêO', duration: 8,
       list_title: `O que ${brand} oferece para você`,
       list_items: r.angles.slice(0, 4).map(a => a.angle || a.angulo || a.positioning || a.posicionamento || ''),
       list_numbered: true,

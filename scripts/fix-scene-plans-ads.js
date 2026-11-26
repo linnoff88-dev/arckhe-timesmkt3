@@ -7,7 +7,7 @@
  *
  * Uso:
  *   node scripts/fix-scene-plans-ads.js prj/inema/outputs/c0097-... [more dirs]
- *   node scripts/fix-scene-plans-ads.js --maes   # atalho: 5 campanhas mães inema
+ *   node scripts/fix-scene-plans-ads.js --maes   # atalho: 5 campanhas mêes inema
  */
 
 const fs = require('fs');
@@ -49,7 +49,7 @@ function main() {
 
   for (const campaignDir of dirs) {
     if (!fs.existsSync(campaignDir)) {
-      console.log(`[skip] ${campaignDir} (não existe)`);
+      console.log(`[skip] ${campaignDir} (nêo existe)`);
       continue;
     }
     const imgsDir = path.join(campaignDir, 'imgs');

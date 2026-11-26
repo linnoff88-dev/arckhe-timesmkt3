@@ -1,7 +1,7 @@
 {
   "language": "Portuguese",
   "language_code": "pt",
-  "text": "Essa Páscoa, o presente que vai mudar sua vida não está numa caixa de chocolate. Está em aprender IA. Enquanto você lê isso, profissionais estão se reinventando e abrindo portas que pareciam fechadas. A IA não vai te substituir, vai te libertar, mas só se você agir. O Inema tem trilhas gratuitas, comunidade ativa e décadas de experiência te guiando. Renasça professionalmente.Esta Páscoa, comece grátis em Inema.Club.",
+  "text": "Essa Páscoa, o presente que vai mudar sua vida nêo está numa caixa de chocolate. Está em aprender IA. Enquanto você lê isso, profissionais estêo se reinventando e abrindo portas que pareciam fechadas. A IA nêo vai te substituir, vai te libertar, mas só se você agir. O Inema tem trilhas gratuitas, comunidade ativa e décadas de experiência te guiando. Renasça professionalmente.Esta Páscoa, comece grátis em Inema.Club.",
   "segments": [
     {
       "text": "Essa",
@@ -49,7 +49,7 @@
       "end": 3.12
     },
     {
-      "text": "não",
+      "text": "nêo",
       "start": 3.12,
       "end": 3.36
     },
@@ -124,7 +124,7 @@
       "end": 10.56
     },
     {
-      "text": "estão",
+      "text": "estêo",
       "start": 10.56,
       "end": 10.88
     },
@@ -179,7 +179,7 @@
       "end": 15.92
     },
     {
-      "text": "não",
+      "text": "nêo",
       "start": 16,
       "end": 16.32
     },

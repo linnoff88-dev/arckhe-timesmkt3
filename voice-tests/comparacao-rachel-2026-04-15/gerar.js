@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Gera amostras de vozes para comparação com a Rachel ElevenLabs.
+ * Gera amostras de vozes para comparaçêo com a Rachel ElevenLabs.
  * - ElevenLabs: Rachel (original de referência)
  * - Fish Audio: Bella, Warm Gentle Midage, Ana Brazilian, Rachel-clonada, Caine
  * - MiniMax: default PT

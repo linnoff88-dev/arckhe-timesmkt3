@@ -10,7 +10,7 @@
  *
  * Output:
  *   imgs/quadro_NN_<id>.jpg   (imagem limpa do model)
- *   quadros/quadro_NN_<id>.png (versão final com caption box)
+ *   quadros/quadro_NN_<id>.png (versêo final com caption box)
  *
  * Uso:
  *   node scripts/build-revista-menino-lua.js [--only N]

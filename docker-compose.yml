@@ -2,7 +2,7 @@
 # timesmkt3 — stack completa em Docker.
 #
 # Serviços:
-#   redis    — fila BullMQ (named volume, não exposto pro host por default)
+#   redis    — fila BullMQ (named volume, nêo exposto pro host por default)
 #   bot      — Telegram bot (controlador do pipeline)
 #   worker   — BullMQ consumer (executa os agentes via Claude CLI)
 #   ui       — UI read-only em http://localhost:${TIMESMKT3_UI_PORT}

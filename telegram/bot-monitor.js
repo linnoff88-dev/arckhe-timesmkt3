@@ -23,8 +23,8 @@ function startContinuousMonitor(deps) {
   // FAILED antigos. Filtramos por timestamp da linha do log (5min de margem).
   const monitorStartedAt = Date.now();
 
-  // Não avançamos automaticamente além desse stage. 3 = vídeo (último útil hoje,
-  // já que não publicamos). Stages 4 (plataformas) e 5 (distribuição) ficam
+  // Nêo avançamos automaticamente além desse stage. 3 = vídeo (último útil hoje,
+  // já que nêo publicamos). Stages 4 (plataformas) e 5 (distribuiçêo) ficam
   // desabilitadas pelo auto-advance. Pra publicar de verdade, troque pra 5.
   const MAX_AUTO_STAGE = 3;
 
@@ -60,10 +60,10 @@ function startContinuousMonitor(deps) {
             session.setPendingImageError(chatId, { outputDir: relDir });
             bot.api.sendMessage(
               chatId,
-              `⚠️ <b>Erro na geração de imagens</b>\n\n<code>${errorMsg}</code>\n\n`
+              `⚠️ <b>Erro na geraçêo de imagens</b>\n\n<code>${errorMsg}</code>\n\n`
                 + `O que deseja fazer?\n`
                 + `• <b>avançar</b> — continuar sem imagens (CSS)\n`
-                + `• <b>tentar novamente</b> — repetir a geração\n`
+                + `• <b>tentar novamente</b> — repetir a geraçêo\n`
                 + `• <b>outra fonte</b> — trocar: api, free, brand, pasta xxx\n`
                 + `• <b>cancelar</b> — cancelar a campanha`,
               { parse_mode: 'HTML' },
@@ -123,7 +123,7 @@ function startContinuousMonitor(deps) {
           const audioKey = `stage3_audio_missing:${relDir}`;
           if (!monitoredSignals.has(audioKey)) {
             monitoredSignals.add(audioKey);
-            let reason = 'Narração indisponível';
+            let reason = 'Narraçêo indisponível';
             try {
               const report = JSON.parse(fs.readFileSync(audioMissingFile, 'utf-8'));
               if (report.reason) reason = report.reason;
@@ -158,13 +158,13 @@ function startContinuousMonitor(deps) {
           const content = fs.readFileSync(watcher.logFile, 'utf-8');
           if (!content.includes(watcher.marker)) continue;
           const lastLine = content.split('\n').filter(Boolean).reverse().find((line) => line.includes(watcher.marker)) || watcher.marker;
-          // Filtra falhas anteriores ao startup do monitor (logs históricos não devem
-          // virar notificação após restart do bot). Margem de 5min pra log em vôo.
+          // Filtra falhas anteriores ao startup do monitor (logs históricos nêo devem
+          // virar notificaçêo após restart do bot). Margem de 5min pra log em vôo.
           const tsMatch = lastLine.match(/^\[(\d{4}-\d{2}-\d{2}T[\d:.]+Z)\]/);
           if (tsMatch) {
             const lineTs = Date.parse(tsMatch[1]);
             if (Number.isFinite(lineTs) && lineTs < monitorStartedAt - 5 * 60 * 1000) {
-              monitoredSignals.add(signalKey); // marca pra não re-checar em loops futuros
+              monitoredSignals.add(signalKey); // marca pra nêo re-checar em loops futuros
               continue;
             }
           }
@@ -178,7 +178,7 @@ function startContinuousMonitor(deps) {
           const logsDir = path.join(campDir, 'logs');
           const phaseNotifs = [
             { file: 'video_pro.log', phases: [
-              { key: 'Generating narration', msg: '🎙️ <b>Pro:</b> Gerando narração...', order: 1 },
+              { key: 'Generating narration', msg: '🎙️ <b>Pro:</b> Gerando narraçêo...', order: 1 },
               { key: 'Analyzing narration', msg: '⏱️ <b>Pro:</b> Analisando timing do áudio...', order: 2 },
               { key: 'Photography Director', msg: '📷 <b>Pro:</b> Diretor de Fotografia...', order: 3 },
               { key: 'using fallback plan', msg: '⚠️ <b>Pro:</b> Dir. Foto timeout — usando plano fallback', order: 3.5 },
@@ -186,7 +186,7 @@ function startContinuousMonitor(deps) {
               { key: 'Validation loop', msg: '🔍 <b>Pro:</b> Validando plano...', order: 4.5 },
               { key: 'violations to agent', msg: '🔄 <b>Pro:</b> Ajustando plano (violações encontradas)...', order: 4.6 },
               { key: 'Plan validated', msg: '✅ <b>Pro:</b> Plano validado!', order: 4.7 },
-              { key: 'max attempts reached', msg: '⚠️ <b>Pro:</b> Validação: max tentativas — prosseguindo', order: 4.8 },
+              { key: 'max attempts reached', msg: '⚠️ <b>Pro:</b> Validaçêo: max tentativas — prosseguindo', order: 4.8 },
               { key: 'falling back to ffmpeg', msg: '⚠️ <b>Pro:</b> Remotion falhou — usando FFmpeg', order: 5.5 },
               { key: 'Starting video render', msg: '🎥 <b>Pro:</b> Renderizando...', order: 6 },
               { key: 'Completed successfully', msg: '✅ <b>Pro:</b> Concluído!', order: 7 },
@@ -321,7 +321,7 @@ function startContinuousMonitor(deps) {
           console.log(`[monitor] Stage ${num} completed for ${relDir}`);
 
           if (cv.notifications !== false) {
-            const stageNames = { 1: 'Brief & Narrativa', 2: 'Imagens', 3: 'Video', 4: 'Plataformas', 5: 'Distribuição' };
+            const stageNames = { 1: 'Brief & Narrativa', 2: 'Imagens', 3: 'Video', 4: 'Plataformas', 5: 'Distribuiçêo' };
             await bot.api.sendMessage(chatId, `✅ Etapa ${num} concluída — ${stageNames[num]}`, { parse_mode: 'HTML' }).catch(() => {});
           }
 
@@ -388,9 +388,9 @@ function startContinuousMonitor(deps) {
           if (num >= MAX_AUTO_STAGE) {
             if (num === MAX_AUTO_STAGE) {
               const taskName = sess.runningTask?.taskName || campaign;
-              console.log(`[monitor] Stage ${num} done — stopping (MAX_AUTO_STAGE=${MAX_AUTO_STAGE}, no plataformas/distribuição)`);
+              console.log(`[monitor] Stage ${num} done — stopping (MAX_AUTO_STAGE=${MAX_AUTO_STAGE}, no plataformas/distribuiçêo)`);
               if (cv.notifications !== false) {
-                bot.api.sendMessage(chatId, `🎬 Campanha <b>${taskName}</b> finalizada (vídeo OK). Plataformas e distribuição desabilitadas.`, { parse_mode: 'HTML' }).catch(() => {});
+                bot.api.sendMessage(chatId, `🎬 Campanha <b>${taskName}</b> finalizada (vídeo OK). Plataformas e distribuiçêo desabilitadas.`, { parse_mode: 'HTML' }).catch(() => {});
               }
               session.clearRunningTask(chatId);
               session.clearCampaignV3(chatId);
@@ -404,7 +404,7 @@ function startContinuousMonitor(deps) {
                 session.setCampaignV3Stage(chatId, nextStage);
                 enqueueStage(cv.payload, nextAgents)
                   .then(() => {
-                    const stageNames = { 2: 'Imagens', 3: 'Video', 4: 'Plataformas', 5: 'Distribuição' };
+                    const stageNames = { 2: 'Imagens', 3: 'Video', 4: 'Plataformas', 5: 'Distribuiçêo' };
                     if (cv.notifications !== false) {
                       bot.api.sendMessage(chatId, `▶️ Etapa ${nextStage} iniciando — ${stageNames[nextStage]}`, { parse_mode: 'HTML' }).catch(() => {});
                     }

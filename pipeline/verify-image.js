@@ -9,7 +9,7 @@
  *   - cena reflete o prompt esperado
  *
  * Retorna {approved, reason, violations}. Se vision LLM falhar, default approve
- * (não bloqueia pipeline por erro de infra).
+ * (nêo bloqueia pipeline por erro de infra).
  */
 
 const { spawn } = require('child_process');
@@ -62,19 +62,19 @@ CONTEXTO DO QUADRO ${frame.n} (${frame.id}):
 - Conteúdo esperado: ${frame.prompt}
 - Personagem (template): ${charDesc}
 - Roupa esperada: ${wardrobe || '(sem roupa específica)'}
-${inSpace ? '- ⚠️ ESTA CENA SE PASSA NO ESPAÇO/LUA — o menino DEVE estar com capacete bolha + traje espacial (sem exceção, exposição ao vácuo morre sem isso)\n' : ''}- Estilo: gibi vintage 1960s halftone, cores limitadas (cream + cyan + orange-red)
+${inSpace ? '- ⚠️ ESTA CENA SE PASSA NO ESPAÇO/LUA — o menino DEVE estar com capacete bolha + traje espacial (sem exceçêo, exposiçêo ao vácuo morre sem isso)\n' : ''}- Estilo: gibi vintage 1960s halftone, cores limitadas (cream + cyan + orange-red)
 
-CRITÉRIOS DE APROVAÇÃO (todos devem passar):
+CRITÉRIOS DE APROVAÇêO (todos devem passar):
 1. PERSONAGEM: aparece um menino brasileiro de ~8 anos com cabelo castanho bagunçado, sardas, olhos curiosos. Aparência consistente com o template.
 2. ROUPA: bate com a roupa esperada. ${inSpace ? 'Capacete bolha visível na cabeça é OBRIGATÓRIO.' : ''}
-3. ANATOMIA: dedos, mãos, pernas, proporções razoáveis (NÃO aprovar se tiver 6+ dedos, mãos torcidas, olhos extras, etc.)
-4. SEM TEXTO: não pode ter palavras, letras, balões de fala, lettering visível na ilustração.
-5. CENA: reflete o conteúdo esperado (ação/ambiente/personagens secundários como gato, mãe, alien quando aplicável).
+3. ANATOMIA: dedos, mêos, pernas, proporções razoáveis (NêO aprovar se tiver 6+ dedos, mêos torcidas, olhos extras, etc.)
+4. SEM TEXTO: nêo pode ter palavras, letras, balões de fala, lettering visível na ilustraçêo.
+5. CENA: reflete o conteúdo esperado (açêo/ambiente/personagens secundários como gato, mêe, alien quando aplicável).
 
-REGRA: se 1-3 critérios falharem MAS o erro for cosmético, aprove. Se algum critério crítico falhar (vácuo sem capacete, deformação grave de anatomia, texto visível), reprove.
+REGRA: se 1-3 critérios falharem MAS o erro for cosmético, aprove. Se algum critério crítico falhar (vácuo sem capacete, deformaçêo grave de anatomia, texto visível), reprove.
 
 OUTPUT (apenas JSON, sem markdown, sem prosa fora):
-{"approved": true|false, "reason": "explicação curta em pt-br", "violations": ["regra violada", ...]}`;
+{"approved": true|false, "reason": "explicaçêo curta em pt-br", "violations": ["regra violada", ...]}`;
 
   const result = await callClaudeP(prompt, { timeoutMs: 90000 });
   if (!result.ok) {

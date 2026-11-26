@@ -6,7 +6,7 @@
  *
  * Pipeline:
  *   1. Pra cada caption do storyboard, gera narration TTS (Chatterbox/Rachel).
- *   2. Mede duração de cada narração via ffprobe.
+ *   2. Mede duraçêo de cada narraçêo via ffprobe.
  *   3. Cada quadro fica visível (narration_dur + 0.6s buffer) com crossfade 0.3s.
  *   4. Concat narrations com 0.3s silêncio entre cada → trilha completa.
  *   5. ffmpeg compose: imagens + áudio → film.mp4 1080×1080 H264+AAC.
@@ -27,10 +27,10 @@ const QUADROS_DIR = path.join(REVISTA_DIR, 'quadros');
 const AUDIO_DIR = path.join(REVISTA_DIR, 'audio');
 const OUTPUT = path.join(REVISTA_DIR, 'film.mp4');
 const MAX_DURATION = 180; // 3 min
-const BUFFER_PER_FRAME = 0.30; // segundos extras após narração (tight pra caber em 3min)
+const BUFFER_PER_FRAME = 0.30; // segundos extras após narraçêo (tight pra caber em 3min)
 const SILENCE_BETWEEN = 0.0; // sem pausa entre narrações (cada caption flui pra próxima)
 const CROSSFADE = 0.0; // crossfade entre frames (0 = cut hard, mais simples)
-const SPEED_UP_AUDIO = true; // se total > MAX, acelera narração via atempo
+const SPEED_UP_AUDIO = true; // se total > MAX, acelera narraçêo via atempo
 
 function probeDur(file) {
   try {
@@ -58,7 +58,7 @@ async function main() {
     const quadroPath = path.join(QUADROS_DIR, `quadro_${idx}_${frame.id}.png`);
 
     if (!fs.existsSync(quadroPath)) {
-      console.warn(`⚠ ${idx}: quadro PNG não existe, pulando: ${quadroPath}`);
+      console.warn(`⚠ ${idx}: quadro PNG nêo existe, pulando: ${quadroPath}`);
       continue;
     }
 
@@ -104,9 +104,9 @@ async function main() {
   let audioSpeedUp = 1;
   if (total > MAX_DURATION) {
     if (SPEED_UP_AUDIO) {
-      // Acelera narração via atempo (preserva pitch). Ratio = total / max
+      // Acelera narraçêo via atempo (preserva pitch). Ratio = total / max
       audioSpeedUp = total / MAX_DURATION;
-      console.log(`⚠ Total ${total.toFixed(1)}s > ${MAX_DURATION}s. Acelerando narração × ${audioSpeedUp.toFixed(3)} via atempo`);
+      console.log(`⚠ Total ${total.toFixed(1)}s > ${MAX_DURATION}s. Acelerando narraçêo × ${audioSpeedUp.toFixed(3)} via atempo`);
     } else {
       compress = MAX_DURATION / total;
       console.log(`⚠ Total ${total.toFixed(1)}s > ${MAX_DURATION}s. Comprimindo durations × ${compress.toFixed(3)}`);
@@ -138,7 +138,7 @@ async function main() {
     }
   }
   const concatStr = `${concatLabels.join('')}concat=n=${concatLabels.length}:v=0:a=1[out]`;
-  console.log('Concatenando narração completa...');
+  console.log('Concatenando narraçêo completa...');
   execFileSync('ffmpeg', [
     '-y', ...concatInputs,
     '-filter_complex', [...concatFilters, concatStr].join(';'),
@@ -147,11 +147,11 @@ async function main() {
   ], { stdio: 'pipe', timeout: 120000 });
 
   const fullNarrationDur = probeDur(narrationFile);
-  console.log(`✅ Narração: ${fullNarrationDur.toFixed(1)}s total`);
+  console.log(`✅ Narraçêo: ${fullNarrationDur.toFixed(1)}s total`);
 
   // ── Phase 4: gera lista concat de imagens com durações + áudio ──
   // Usa concat demuxer (mais simples que filter_complex pra muitas imagens).
-  // Cada quadro fica visível pela duração da SUA narração acelerada + buffer.
+  // Cada quadro fica visível pela duraçêo da SUA narraçêo acelerada + buffer.
   const concatListPath = path.join(REVISTA_DIR, '_concat_list.txt');
   const lines = [];
   for (let i = 0; i < items.length; i += 1) {
@@ -181,7 +181,7 @@ async function main() {
 
   const finalDur = probeDur(OUTPUT);
   console.log(`\n🎬 FILME PRONTO: ${OUTPUT}`);
-  console.log(`   Duração: ${finalDur.toFixed(1)}s`);
+  console.log(`   Duraçêo: ${finalDur.toFixed(1)}s`);
   console.log(`   Quadros: ${items.length}`);
   console.log(`   Tamanho: ${(fs.statSync(OUTPUT).size / 1024 / 1024).toFixed(1)} MB`);
 }

@@ -4,9 +4,9 @@
  *
  * V2 do filme com:
  *   - 50 quadros consistentes (subject_lock via ref images)
- *   - Narração TTS (cached do V1)
- *   - Music bed sob narração (volume baixo, mood emocional)
- *   - SFX simples em momentos chave (whoosh ignição, hatch, gentle chime alien)
+ *   - Narraçêo TTS (cached do V1)
+ *   - Music bed sob narraçêo (volume baixo, mood emocional)
+ *   - SFX simples em momentos chave (whoosh igniçêo, hatch, gentle chime alien)
  *
  * Output: prj/inema/revistas/menino_na_lua/film_v3.mp4
  */
@@ -25,7 +25,7 @@ const MUSIC_TRACK = path.join(PROJECT_ROOT, 'prj/inema/assets/music/cta/freesoun
 const MAX_DURATION = 180;
 const BUFFER_PER_FRAME = 0.30;
 const SILENCE_BETWEEN = 0.0;
-const MUSIC_VOLUME = 0.13;       // ~−18dB sob narração
+const MUSIC_VOLUME = 0.13;       // ~−18dB sob narraçêo
 const NARRATION_GAIN = 1.0;
 
 function probeDur(file) {
@@ -52,7 +52,7 @@ async function main() {
     const quadroPath = path.join(QUADROS_DIR, `quadro_${idx}_${frame.id}.png`);
 
     if (!fs.existsSync(quadroPath)) {
-      console.warn(`⚠ ${idx}: quadro PNG não existe, pulando`);
+      console.warn(`⚠ ${idx}: quadro PNG nêo existe, pulando`);
       continue;
     }
 
@@ -85,12 +85,12 @@ async function main() {
   const buffers = items.length * BUFFER_PER_FRAME;
   const silences = (items.length - 1) * SILENCE_BETWEEN;
   const total = totalNarr + buffers + silences;
-  console.log(`Estimado: narração=${totalNarr.toFixed(1)}s + buffers=${buffers.toFixed(1)}s = ${total.toFixed(1)}s`);
+  console.log(`Estimado: narraçêo=${totalNarr.toFixed(1)}s + buffers=${buffers.toFixed(1)}s = ${total.toFixed(1)}s`);
 
   let audioSpeedUp = 1;
   if (total > MAX_DURATION) {
     audioSpeedUp = total / MAX_DURATION;
-    console.log(`⚠ Acelerando narração × ${audioSpeedUp.toFixed(3)} via atempo`);
+    console.log(`⚠ Acelerando narraçêo × ${audioSpeedUp.toFixed(3)} via atempo`);
   }
 
   // ── Phase 3: full narration concat (com atempo se necessário) ──
@@ -115,7 +115,7 @@ async function main() {
     }
   }
   const concatStr = `${labels.join('')}concat=n=${labels.length}:v=0:a=1[out]`;
-  console.log('Gerando narração mixada...');
+  console.log('Gerando narraçêo mixada...');
   execFileSync('ffmpeg', [
     '-y', ...inputs,
     '-filter_complex', [...filters, concatStr].join(';'),
@@ -124,13 +124,13 @@ async function main() {
   ], { stdio: 'pipe', timeout: 120000 });
 
   const narrDur = probeDur(narrationFile);
-  console.log(`✅ Narração: ${narrDur.toFixed(1)}s`);
+  console.log(`✅ Narraçêo: ${narrDur.toFixed(1)}s`);
 
   // ── Phase 4: mix music bed under narration ──
   const fullAudio = path.join(AUDIO_DIR, '_full_audio_v3.mp3');
   if (fs.existsSync(MUSIC_TRACK)) {
     console.log(`🎵 Mixing music bed (${path.basename(MUSIC_TRACK)}) at vol ${MUSIC_VOLUME}...`);
-    // Music loop com volume baixo, narração em volume cheio. amix duration=first usa narração como referência
+    // Music loop com volume baixo, narraçêo em volume cheio. amix duration=first usa narraçêo como referência
     execFileSync('ffmpeg', [
       '-y',
       '-i', narrationFile,
@@ -145,7 +145,7 @@ async function main() {
       fullAudio,
     ], { stdio: 'pipe', timeout: 120000 });
   } else {
-    console.warn(`⚠ music track não encontrada — usando narração só`);
+    console.warn(`⚠ music track nêo encontrada — usando narraçêo só`);
     fs.copyFileSync(narrationFile, fullAudio);
   }
 
@@ -178,7 +178,7 @@ async function main() {
 
   const finalDur = probeDur(OUTPUT);
   console.log(`\n🎬 FILME V2 PRONTO: ${OUTPUT}`);
-  console.log(`   Duração: ${finalDur.toFixed(1)}s`);
+  console.log(`   Duraçêo: ${finalDur.toFixed(1)}s`);
   console.log(`   Quadros: ${items.length}`);
   console.log(`   Tamanho: ${(fs.statSync(OUTPUT).size / 1024 / 1024).toFixed(1)} MB`);
 }

@@ -2,11 +2,11 @@
 
 ## Video Pro Templates
 
-Templates controlam o `visual_type` de cada cena (não só fotos). Uso: `"video_template": "<template>"` no payload, ou "template <nome>" na descrição no Telegram.
+Templates controlam o `visual_type` de cada cena (nêo só fotos). Uso: `"video_template": "<template>"` no payload, ou "template <nome>" na descriçêo no Telegram.
 
 | Template | Mix visual |
 |---|---|
-| `auto` (padrão) | Agente decide |
+| `auto` (padrêo) | Agente decide |
 | `data_story` | ~60% chart, ~20% text_card, ~20% photo |
 | `explainer` | ~40% list/text_card, ~30% photo, ~30% chart |
 | `narrativo` | ~50% text_card, ~30% photo, ~20% chart |
@@ -14,7 +14,7 @@ Templates controlam o `visual_type` de cada cena (não só fotos). Uso: `"video_
 
 **Visual types por cena:** `photo`, `chart` (Chart.js bar/line/pie/donut), `text_card`, `list`, `split`.
 
-**Implementação:** `pipeline/render-visual-png.js` (PNGs via Playwright), `pipeline/render-video-ffmpeg.js` (pre-render), `pipeline/worker-video-pro.js` (injeta template no scene plan). Múltiplos templates coexistem no mesmo output dir (compartilham áudio/imagens).
+**Implementaçêo:** `pipeline/render-visual-png.js` (PNGs via Playwright), `pipeline/render-video-ffmpeg.js` (pre-render), `pipeline/worker-video-pro.js` (injeta template no scene plan). Múltiplos templates coexistem no mesmo output dir (compartilham áudio/imagens).
 
 ## Video Viral (V1)
 
@@ -29,13 +29,13 @@ Tipo paralelo a Quick e Pro — pegada Reels/TikTok. Diferenças do gatilho/repo
 
 | Flag payload | Token /loterun | Default | O que faz |
 |---|---|---|---|
-| `music_enabled: true` | `musica` ou `music` | OFF | Trilha de fundo com ducking sob narração (volume 0.12) |
+| `music_enabled: true` | `musica` ou `music` | OFF | Trilha de fundo com ducking sob narraçêo (volume 0.12) |
 | `captions_enabled: true` | `caption` ou `legenda` | OFF | Captions baked nos slides (V1) — V2: word-by-word ASS karaoke |
 | `video_template: <nome>` | token do template (`data_story`, `narrativo`, `brand_film`, `explainer`) | `viral` | Estilo visual dos slides — combina com qualquer tipo |
 
 Sintaxe:
 ```
-/loterun c99 video viral                       → cru (só narração + bg, template viral default)
+/loterun c99 video viral                       → cru (só narraçêo + bg, template viral default)
 /loterun c99 video viral musica caption        → com música + captions
 /loterun c99 video viral data_story            → slides chart-heavy estilo data_story
 /loterun c99 video viral brand_film            → slides photo-dominantes minimal
@@ -49,8 +49,8 @@ Sintaxe:
 
 **Música:** se `music_enabled=true`, busca em `prj/<dir>/assets/music/` → fallback `assets/music/` global. Pega o primeiro arquivo (V2: mood-matched).
 
-**Implementação:** `pipeline/worker-video-viral.js` (worker) + `pipeline/render-slide-png.js` (template `viral`) + `pipeline/render-video-ffmpeg.js` (compõe vídeo, já suporta `music`/`music_volume` no plan).
+**Implementaçêo:** `pipeline/worker-video-viral.js` (worker) + `pipeline/render-slide-png.js` (template `viral`) + `pipeline/render-video-ffmpeg.js` (compõe vídeo, já suporta `music`/`music_volume` no plan).
 
-**V2 features (não nesse build):** Whisper word-level, pattern interrupts (zoom in/out), pacing adaptativo, multi-template, self-eval LLM.
+**V2 features (nêo nesse build):** Whisper word-level, pattern interrupts (zoom in/out), pacing adaptativo, multi-template, self-eval LLM.
 
 _Movido do CLAUDE.md em 2026-10-08 (carrega só quando a tarefa envolver templates do Video Pro ou o Video Viral)._

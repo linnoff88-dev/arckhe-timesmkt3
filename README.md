@@ -1,31 +1,31 @@
-﻿# timesmkt3 / IMKT3
+ï»¿# timesmkt3 / IMKT3
 
-**timesmkt3** â€” sistema de automaÃ§Ã£o de conteÃºdo para marketing digital usando agentes de IA coordenados por um bot Telegram. A interface read-only (UI **IMKT3**) inspeciona campanhas e config sem tocar no pipeline.
+**timesmkt3** ê¢â¬â sistema de automaêÂ§êÂ£o de conteêÂºdo para marketing digital usando agentes de IA coordenados por um bot Telegram. A interface read-only (UI **IMKT3**) inspeciona campanhas e config sem tocar no pipeline.
 
-O sistema pesquisa, cria narrativa, gera imagens, produz vÃ­deos, adapta copy para cada plataforma e publica â€” tudo automatizado com aprovaÃ§Ãµes humanas em cada etapa.
+O sistema pesquisa, cria narrativa, gera imagens, produz vêÂ­deos, adapta copy para cada plataforma e publica ê¢â¬â tudo automatizado com aprovaêÂ§êÂµes humanas em cada etapa.
 
-## Projetos irmÃ£os
+## Projetos irmêÂ£os
 
-| Repo | FunÃ§Ã£o | UI |
+| Repo | FunêÂ§êÂ£o | UI |
 |---|---|---|
 | **timesmkt3** (este) | Bot Telegram + orchestrator + 5-stage pipeline + workers + UI IMKT3 (read-only) | `:5178` |
-| [**mkvideos**](https://github.com/inematds/mkvideos) (`~/projetos/mkvideos`) | Factory standalone de vÃ­deos autorais (CriaProf, GERTRAN, DarkStory, Storytree, etc) | `:5278` |
-| inemaimg (daemon FastAPI) | GeraÃ§Ã£o de imagem multi-modelo (FLUX/Qwen/ERNIE) | `:8000` |
+| [**mkvideos**](https://github.com/inematds/mkvideos) (`~/projetos/mkvideos`) | Factory standalone de vêÂ­deos autorais (CriaProf, GERTRAN, DarkStory, Storytree, etc) | `:5278` |
+| inemaimg (daemon FastAPI) | GeraêÂ§êÂ£o de imagem multi-modelo (FLUX/Qwen/ERNIE) | `:8000` |
 | Chatterbox (daemon TTS) | TTS local (rachel/bella) | `:7860` |
-| inemavox (proxy Freesound) | Library de mÃºsica/SFX | `:8010` |
+| inemavox (proxy Freesound) | Library de mêÂºsica/SFX | `:8010` |
 
-Os vÃ­deos autorais (criaprof, gertran, darkstory, storytree) **vivem agora em mkvideos**, nÃ£o mais aqui. Este repo se concentra em **bot + orchestrator + workers + campanhas**.
+Os vêÂ­deos autorais (criaprof, gertran, darkstory, storytree) **vivem agora em mkvideos**, nêÂ£o mais aqui. Este repo se concentra em **bot + orchestrator + workers + campanhas**.
 
-> **VisÃ£o geral do sistema (pÃºblico)** â†’ [`doc/sistema.md`](doc/sistema.md)
-> Arquitetura tÃ©cnica completa â†’ [`CLAUDE.md`](CLAUDE.md)
-> Fluxo detalhado â†’ [`doc/fluxo-pipeline-v4.md`](doc/fluxo-pipeline-v4.md)
-> **InstalaÃ§Ã£o em Docker (VPS ou local)** â†’ [`doc/setup-docker.md`](doc/setup-docker.md)
+> **VisêÂ£o geral do sistema (pêÂºblico)** ê¢â â [`doc/sistema.md`](doc/sistema.md)
+> Arquitetura têÂ©cnica completa ê¢â â [`CLAUDE.md`](CLAUDE.md)
+> Fluxo detalhado ê¢â â [`doc/fluxo-pipeline-v4.md`](doc/fluxo-pipeline-v4.md)
+> **InstalaêÂ§êÂ£o em Docker (VPS ou local)** ê¢â â [`doc/setup-docker.md`](doc/setup-docker.md)
 
 ---
 
 ## Quick Start (Docker)
 
-Caminho recomendado pra VPS ou clone fresh. Containeriza bot + worker + ui + redis numa stack sÃ³.
+Caminho recomendado pra VPS ou clone fresh. Containeriza bot + worker + ui + redis numa stack sêÂ³.
 
 ```bash
 # 1. Instale docker no host (uma vez)
@@ -35,7 +35,7 @@ curl -fsSL https://get.docker.com | sh
 git clone -b feature/docker-setup git@github.com:inematds/timesmkt3.git
 cd timesmkt3
 
-# 3. Setup interativo â€” cria .env, builda image, valida
+# 3. Setup interativo ê¢â¬â cria .env, builda image, valida
 ./setup full
 
 # 4. Crie um projeto (copia o demo INEMA como base)
@@ -52,89 +52,89 @@ UI fica em `http://<host>:5177`. Bot conecta no Telegram. Todos os comandos: `./
 
 **Comandos do `./setup`:**
 
-| Comando | FunÃ§Ã£o |
+| Comando | FunêÂ§êÂ£o |
 |---|---|
-| `doctor` | Valida ambiente (read-only â€” nÃ£o muda nada) |
+| `doctor` | Valida ambiente (read-only ê¢â¬â nêÂ£o muda nada) |
 | `full` | Build + .env wizard + doctor |
 | `start` / `stop` / `restart` | Controla a stack docker compose |
 | `logs [svc]` | Tail dos logs (svc: bot, worker, ui, redis) |
 | `new <slug>` | Cria novo projeto em `prj/<slug>/` a partir do demo INEMA |
-| `smoke` | Roda 1 campanha demo end-to-end â€” gasta crÃ©ditos de API |
+| `smoke` | Roda 1 campanha demo end-to-end ê¢â¬â gasta crêÂ©ditos de API |
 
-**Demo INEMA bundled** â€” `prj/inema/knowledge/` vem no repo como template (3 MDs reais do INEMA.CLUB). `./setup new <slug>` copia esses 3 MDs pra seu novo projeto, aÃ­ vocÃª edita. Sem demo, agentes nÃ£o sobem.
+**Demo INEMA bundled** ê¢â¬â `prj/inema/knowledge/` vem no repo como template (3 MDs reais do INEMA.CLUB). `./setup new <slug>` copia esses 3 MDs pra seu novo projeto, aêÂ­ vocêÂª edita. Sem demo, agentes nêÂ£o sobem.
 
-### `.env` mÃ­nimo
+### `.env` mêÂ­nimo
 
-Quando `./setup full` pausar pra vocÃª editar `.env`, preencha pelo menos isto:
+Quando `./setup full` pausar pra vocêÂª editar `.env`, preencha pelo menos isto:
 
 ```ini
-# â”€â”€ OBRIGATÃ“RIAS â”€â”€
+# ê¢ââ¬ê¢ââ¬ OBRIGATêâRIAS ê¢ââ¬ê¢ââ¬
 ANTHROPIC_API_KEY=sk-ant-api03-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 TAVILY_API_KEY=tvly-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 TELEGRAM_BOT_TOKEN=1234567890:AAH-XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 TELEGRAM_ALLOWED_CHAT_IDS=123456789
 
-# â”€â”€ TTS â€” pelo menos UMA das duas â”€â”€
+# ê¢ââ¬ê¢ââ¬ TTS ê¢â¬â pelo menos UMA das duas ê¢ââ¬ê¢ââ¬
 ELEVENLABS_API_KEY=sk_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 # FISH_AUDIO_API_KEY=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
-# â”€â”€ Image gen (opcional, fallback gratuito) â”€â”€
+# ê¢ââ¬ê¢ââ¬ Image gen (opcional, fallback gratuito) ê¢ââ¬ê¢ââ¬
 IMAGE_PROVIDER=brand           # ou: kie, pollinations, pexels
 # KIE_API_KEY=...              # se IMAGE_PROVIDER=kie
-# PEXELS_API_KEY=...           # stock photos grÃ¡tis
+# PEXELS_API_KEY=...           # stock photos grêÂ¡tis
 ```
 
-| VariÃ¡vel | Onde pega |
+| VariêÂ¡vel | Onde pega |
 |---|---|
 | `ANTHROPIC_API_KEY` | https://console.anthropic.com/settings/keys |
-| `TAVILY_API_KEY` | https://tavily.com (free tier: 1k buscas/mÃªs) |
-| `TELEGRAM_BOT_TOKEN` | @BotFather no Telegram â†’ `/newbot` |
-| `TELEGRAM_ALLOWED_CHAT_IDS` | Mande `/start` pro @userinfobot, pega o ID numÃ©rico |
+| `TAVILY_API_KEY` | https://tavily.com (free tier: 1k buscas/mêÂªs) |
+| `TELEGRAM_BOT_TOKEN` | @BotFather no Telegram ê¢â â `/newbot` |
+| `TELEGRAM_ALLOWED_CHAT_IDS` | Mande `/start` pro @userinfobot, pega o ID numêÂ©rico |
 | `ELEVENLABS_API_KEY` | https://elevenlabs.io/app/settings/api-keys |
 | `FISH_AUDIO_API_KEY` | https://fish.audio/go-api/api-keys |
-| `KIE_API_KEY` (opcional) | https://kie.ai â†’ API Keys |
+| `KIE_API_KEY` (opcional) | https://kie.ai ê¢â â API Keys |
 
 **Notas:**
-- `TELEGRAM_ALLOWED_CHAT_IDS` aceita lista: `123,456,789`. Outros chats sÃ£o silenciosamente ignorados.
+- `TELEGRAM_ALLOWED_CHAT_IDS` aceita lista: `123,456,789`. Outros chats sêÂ£o silenciosamente ignorados.
 - Se quiser **OpenRouter** em vez de Anthropic direto, adicione `ANTHROPIC_BASE_URL=https://openrouter.ai/api/v1` e use a chave do OpenRouter em `ANTHROPIC_API_KEY` (ver `doc/setup-docker.md` pros caveats).
-- Stages 4/5 (publicaÃ§Ã£o Instagram/YouTube/etc) estÃ£o **desabilitados por default** â€” nÃ£o precisa preencher essas chaves agora.
+- Stages 4/5 (publicaêÂ§êÂ£o Instagram/YouTube/etc) estêÂ£o **desabilitados por default** ê¢â¬â nêÂ£o precisa preencher essas chaves agora.
 
-`./setup doctor` valida o que estÃ¡ preenchido e pinga as APIs pra confirmar que as chaves funcionam.
+`./setup doctor` valida o que estêÂ¡ preenchido e pinga as APIs pra confirmar que as chaves funcionam.
 
-**Detalhes** (volumes, troubleshooting, recursos mÃ­nimos, OpenRouter opt-in, convivÃªncia com PM2 local): [`doc/setup-docker.md`](doc/setup-docker.md).
+**Detalhes** (volumes, troubleshooting, recursos mêÂ­nimos, OpenRouter opt-in, convivêÂªncia com PM2 local): [`doc/setup-docker.md`](doc/setup-docker.md).
 
 ---
 
-## Pipeline â€” 5 Estagios
+## Pipeline ê¢â¬â 5 Estagios
 
 ```
-â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-â”‚  STAGE 1 â€” Brief & Narrativa                           â”‚
-â”‚  Research Agent (Tavily)                                â”‚
-â”‚  Creative Director â†’ creative_brief.json                â”‚
-â”‚  Copywriter â†’ narrative.json                            â”‚
-â”‚  [APROVACAO]                                            â”‚
-â”œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¤
-â”‚  STAGE 2 â€” Imagens                                      â”‚
-â”‚  Se fonte=api: gera imagens (KIE/Pollinations)          â”‚
-â”‚  Ad Creative Designer (Claude + Playwright)             â”‚
-â”‚  â†’ ads/*.png (carousel + stories)                       â”‚
-â”‚  [APROVACAO]                                            â”‚
-â”œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¤
-â”‚  STAGE 3 â€” Video                                        â”‚
-â”‚  Quick: slideshow 10-20s (sempre roda)                  â”‚
-â”‚  Pro: 30-70s cinematografico (sob demanda)              â”‚
-â”‚    Narracao â†’ Photography Dir â†’ Scene Plan â†’ Render     â”‚
-â”‚  [APROVACAO]                                            â”‚
-â”œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¤
-â”‚  STAGE 4 â€” Plataformas                                  â”‚
-â”‚  Instagram/YouTube/TikTok/Facebook/Threads/LinkedIn     â”‚
-â”‚  [APROVACAO]                                            â”‚
-â”œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¤
-â”‚  STAGE 5 â€” Distribuicao                                 â”‚
-â”‚  Upload Supabase â†’ Publish MD â†’ Posting                 â”‚
-â”‚  [APROVACAO FINAL]                                      â”‚
-â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+ê¢âÅê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢âÂ
+ê¢ââ  STAGE 1 ê¢â¬â Brief & Narrativa                           ê¢ââ
+ê¢ââ  Research Agent (Tavily)                                ê¢ââ
+ê¢ââ  Creative Director ê¢â â creative_brief.json                ê¢ââ
+ê¢ââ  Copywriter ê¢â â narrative.json                            ê¢ââ
+ê¢ââ  [APROVACAO]                                            ê¢ââ
+ê¢âÅê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢âÂ¤
+ê¢ââ  STAGE 2 ê¢â¬â Imagens                                      ê¢ââ
+ê¢ââ  Se fonte=api: gera imagens (KIE/Pollinations)          ê¢ââ
+ê¢ââ  Ad Creative Designer (Claude + Playwright)             ê¢ââ
+ê¢ââ  ê¢â â ads/*.png (carousel + stories)                       ê¢ââ
+ê¢ââ  [APROVACAO]                                            ê¢ââ
+ê¢âÅê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢âÂ¤
+ê¢ââ  STAGE 3 ê¢â¬â Video                                        ê¢ââ
+ê¢ââ  Quick: slideshow 10-20s (sempre roda)                  ê¢ââ
+ê¢ââ  Pro: 30-70s cinematografico (sob demanda)              ê¢ââ
+ê¢ââ    Narracao ê¢â â Photography Dir ê¢â â Scene Plan ê¢â â Render     ê¢ââ
+ê¢ââ  [APROVACAO]                                            ê¢ââ
+ê¢âÅê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢âÂ¤
+ê¢ââ  STAGE 4 ê¢â¬â Plataformas                                  ê¢ââ
+ê¢ââ  Instagram/YouTube/TikTok/Facebook/Threads/LinkedIn     ê¢ââ
+ê¢ââ  [APROVACAO]                                            ê¢ââ
+ê¢âÅê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢âÂ¤
+ê¢ââ  STAGE 5 ê¢â¬â Distribuicao                                 ê¢ââ
+ê¢ââ  Upload Supabase ê¢â â Publish MD ê¢â â Posting                 ê¢ââ
+ê¢ââ  [APROVACAO FINAL]                                      ê¢ââ
+ê¢ââê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢âË
 ```
 
 ---
@@ -163,10 +163,10 @@ IMAGE_PROVIDER=brand           # ou: kie, pollinations, pexels
 
 | Componente | Papel |
 |---|---|
-| **Bot Telegram** (`telegram/bot.js`) | Controlador â€” recebe instrucoes, gerencia aprovacoes, avanca etapas |
+| **Bot Telegram** (`telegram/bot.js`) | Controlador ê¢â¬â recebe instrucoes, gerencia aprovacoes, avanca etapas |
 | **Orchestrator** (`pipeline/orchestrator.js`) | Enfileira jobs no BullMQ por etapa |
 | **Worker** (`pipeline/worker.js`) | Executa agentes via Claude CLI |
-| **Agentes** | Especialistas â€” cada um le seu SKILL.md + knowledge files |
+| **Agentes** | Especialistas ê¢â¬â cada um le seu SKILL.md + knowledge files |
 | **Agente Revisor** | Aprovador automatico (modo "agente") |
 
 Cada agente roda como subprocess Claude (`claude -p <prompt> --dangerously-skip-permissions`). O bot spawna o worker, escuta sinais no stdout e avanca o pipeline.
@@ -197,15 +197,15 @@ Configurar via `/modos <etapa> <modo>` no Telegram ou no payload.
 
 | Valor | Alias | Comportamento |
 |---|---|---|
-| `api` | â€” | Provider de IA do .env (IMAGE_PROVIDER) ou do payload |
+| `api` | ê¢â¬â | Provider de IA do .env (IMAGE_PROVIDER) ou do payload |
 | `free` | `gratis` | Banco de imagens gratis (FREE_IMAGE_PROVIDER: pexels, unsplash, pixabay) |
 | `brand` | `marca` | Imagens de assets/ e imgs/ do projeto |
 | `folder` | `pasta` | Pasta especifica via image_folder no payload |
 
 Classificacao automatica:
-- **banner** â€” imagem com texto/logo (nunca recorta, so letterbox)
-- **clip** â€” arquivo de video (usa direto como fonte)
-- **raw** â€” foto limpa (aplica Ken Burns: zoom, pan, drift)
+- **banner** ê¢â¬â imagem com texto/logo (nunca recorta, so letterbox)
+- **clip** ê¢â¬â arquivo de video (usa direto como fonte)
+- **raw** ê¢â¬â foto limpa (aplica Ken Burns: zoom, pan, drift)
 
 ---
 
@@ -213,10 +213,10 @@ Classificacao automatica:
 
 | | Quick (default) | Pro (sob demanda) |
 |---|---|---|
-| Relacao | Independentes â€” podem rodar juntos na mesma campanha | Independentes â€” podem rodar juntos na mesma campanha |
+| Relacao | Independentes ê¢â¬â podem rodar juntos na mesma campanha | Independentes ê¢â¬â podem rodar juntos na mesma campanha |
 | Trigger | Sempre roda (skip_video para pular) | `video_mode: 'pro'` no payload |
 | Duracao | 10-20s | 30-60s |
-| Imagens | Usa PNGs do Designer (ads/) | Usa imgs/ (raw API) e assets/ (marca) â€” nunca ads/ |
+| Imagens | Usa PNGs do Designer (ads/) | Usa imgs/ (raw API) e assets/ (marca) ê¢â¬â nunca ads/ |
 | Narracao | Opcional | Obrigatoria |
 | Musica | Opcional | Sim |
 | Fluxo | Direto | Rascunho -> aprovacao -> final |
@@ -234,8 +234,8 @@ Dois agentes suportam modo simples (rapido) e premium (qualidade maxima):
 | Scene Plan | Sonnet + photo plan injetado (~1-2min) | Opus + prompt extenso completo (~5-8min) |
 
 Comandos no briefing:
-- `foto simples` / `foto premium` â€” controla o Photography Director
-- `videoplan simples` / `videoplan premium` â€” controla o Scene Plan
+- `foto simples` / `foto premium` ê¢â¬â controla o Photography Director
+- `videoplan simples` / `videoplan premium` ê¢â¬â controla o Scene Plan
 
 ---
 
@@ -247,10 +247,10 @@ Agentes de plataforma (Stage 4) adaptam a narrativa para cada rede. So rodam as 
 |---|---|---|---|
 | Instagram | carousel 1:1 + stories 9:16 | reels 9:16 | caption + hashtags |
 | YouTube | thumbnail 16:9 | video 16:9 + shorts 9:16 | titulo + descricao + tags |
-| TikTok | â€” | video 9:16 | caption curto |
+| TikTok | ê¢â¬â | video 9:16 | caption curto |
 | Facebook | feed 1:1/16:9 + stories 9:16 | video 16:9 + reels 9:16 | post longo |
-| Threads | opcional | â€” | post 500 chars |
-| LinkedIn | 1200x627 | â€” | post profissional |
+| Threads | opcional | ê¢â¬â | post 500 chars |
+| LinkedIn | 1200x627 | ê¢â¬â | post profissional |
 
 Cada agente pode pedir retrabalho (`rework_needed`, `video_format_request`) se o formato visual nao atende.
 
@@ -260,9 +260,9 @@ Cada agente pode pedir retrabalho (`rework_needed`, `video_format_request`) se o
 
 O Distribution Agent tem 3 responsabilidades:
 
-1. **Guardar** â€” upload midia para Supabase, gera `media_urls.json`
-2. **Agendar** â€” monta calendario unificado, gera Publish MD
-3. **Publicar** â€” detecta APIs no .env, publica ou marca como manual
+1. **Guardar** ê¢â¬â upload midia para Supabase, gera `media_urls.json`
+2. **Agendar** ê¢â¬â monta calendario unificado, gera Publish MD
+3. **Publicar** ê¢â¬â detecta APIs no .env, publica ou marca como manual
 
 A publicacao so executa quando o usuario referencia o Publish MD pelo nome.
 
@@ -302,7 +302,7 @@ O sistema escolhe automaticamente baseado nas API keys configuradas.
 | MiniMax | ~$0.01/1k chars | Alta |
 | **Piper (local)** | Gratis | Boa |
 
-O fluxo de fallback tenta vozes de TTS na ordem `ElevenLabs â†’ Fish Audio (Bella) â†’ MiniMax â†’ Piper`. Quando o ElevenLabs nÃ£o estÃ¡ disponÃ­vel ele jÃ¡ aciona a Fish, que usa a voz Bella por padrÃ£o â€” bastam `FISH_AUDIO_API_KEY` e o texto em pt-BR para ter uma narraÃ§Ã£o narrativa limpa.
+O fluxo de fallback tenta vozes de TTS na ordem `ElevenLabs ê¢â â Fish Audio (Bella) ê¢â â MiniMax ê¢â â Piper`. Quando o ElevenLabs nêÂ£o estêÂ¡ disponêÂ­vel ele jêÂ¡ aciona a Fish, que usa a voz Bella por padrêÂ£o ê¢â¬â bastam `FISH_AUDIO_API_KEY` e o texto em pt-BR para ter uma narraêÂ§êÂ£o narrativa limpa.
 
 MiniMax:
 - `MINIMAX_API_KEY` e `MINIMAX_GROUP_ID`
@@ -361,9 +361,9 @@ Verificar: `npm run media:status`
 ## Regras de Texto sobre Imagens
 
 1. **Analisar a imagem antes** de posicionar texto
-2. **Nunca cobrir rostos** â€” texto so em areas livres
-3. **Texto deve caber no frame** â€” padding 40px, overflow hidden
-4. **Gradientes localizados** â€” so na zona do texto, opacidade 0.4-0.7
+2. **Nunca cobrir rostos** ê¢â¬â texto so em areas livres
+3. **Texto deve caber no frame** ê¢â¬â padding 40px, overflow hidden
+4. **Gradientes localizados** ê¢â¬â so na zona do texto, opacidade 0.4-0.7
 
 | Imagem com... | Onde colocar texto |
 |---|---|
@@ -392,56 +392,56 @@ Configuracao:
 
 ```
 timesmkt3/
-â”œâ”€â”€ prj/                             # Projetos (um por cliente/marca)
-â”‚   â””â”€â”€ <projeto>/
-â”‚       â”œâ”€â”€ assets/                  # Fotos e mÃ­dia da marca
-â”‚       â”œâ”€â”€ imgs/                    # Imagens de campanha
-â”‚       â”‚   â””â”€â”€ banners/             # Banners (nunca recortados)
-â”‚       â”œâ”€â”€ knowledge/               # brand_identity.md, product_campaign.md, platform_guidelines.md
-â”‚       â””â”€â”€ outputs/
-â”‚           â””â”€â”€ <campanha>/          # â† Campanhas (visÃ­veis na UI IMKT3 :5178)
-â”‚               â”œâ”€â”€ creative/        # creative_brief.json/.md
-â”‚               â”œâ”€â”€ copy/            # narrative.json/.md
-â”‚               â”œâ”€â”€ ads/             # layout.json, HTMLs, PNGs
-â”‚               â”œâ”€â”€ video/           # scene plans, MP4s
-â”‚               â”œâ”€â”€ platforms/       # instagram.json, youtube.json, etc.
-â”‚               â”œâ”€â”€ audio/           # narraÃ§Ãµes geradas
-â”‚               â”œâ”€â”€ imgs/            # imagens geradas via API
-â”‚               â”œâ”€â”€ logs/            # log por agente
-â”‚               â”œâ”€â”€ media_urls.json  # URLs pÃºblicas do Supabase
-â”‚               â””â”€â”€ Publish *.md     # guia de publicaÃ§Ã£o
-â”‚
-â”œâ”€â”€ pipeline/                        # Orchestrator + workers do bot
-â”‚   â”œâ”€â”€ orchestrator.js              # Enfileira jobs no BullMQ (5 stages)
-â”‚   â”œâ”€â”€ worker.js                    # Executa agentes via Claude CLI
-â”‚   â”œâ”€â”€ worker-{ad-creative,video-pro,video-gatilhos,video-report}.js
-â”‚   â”œâ”€â”€ render-video-ffmpeg.js       # Renderiza vÃ­deo com ffmpeg
-â”‚   â”œâ”€â”€ render-video.js              # Renderiza vÃ­deo com Remotion
-â”‚   â”œâ”€â”€ generate-image-{kie,pollinations,inemaimg,piramyd}.js
-â”‚   â”œâ”€â”€ render-slide-png.js          # HTML â†’ PNG via Playwright
-â”‚   â”œâ”€â”€ supabase-upload.js           # Upload para Supabase Storage
-â”‚   â”œâ”€â”€ publish_now.js               # PublicaÃ§Ã£o genÃ©rica em todas as plataformas
-â”‚   â”œâ”€â”€ queues.js / redis.js         # ConfiguraÃ§Ã£o BullMQ + Redis
-â”‚   â””â”€â”€ payloads/                    # JSONs de campanha de exemplo
-â”‚
-â”œâ”€â”€ telegram/
-â”‚   â”œâ”€â”€ bot.js                       # Comandos, fluxo, aprovaÃ§Ãµes
-â”‚   â”œâ”€â”€ session.js                   # SessÃ£o por chat
-â”‚   â”œâ”€â”€ formatter.js, media.js, config.js
-â”‚
-â”œâ”€â”€ ui/                              # UI IMKT3 read-only (porta 5178)
-â”‚   â”œâ”€â”€ server.js                    # /api/campaigns + /api/config
-â”‚   â””â”€â”€ public/{index.html, app.js, styles.css}
-â”‚
-â”œâ”€â”€ skills/                          # Specs dos agentes (SKILL.md cada)
-â”œâ”€â”€ media/                           # MÃ³dulo multi-provider (TTS/SFX/mÃºsica helpers + voice-refs)
-â”œâ”€â”€ remotion-ad/                     # Projeto Remotion
-â”œâ”€â”€ doc/                             # DocumentaÃ§Ã£o
-â”œâ”€â”€ .env.example                     # Template de variÃ¡veis
-â””â”€â”€ CLAUDE.md                        # DocumentaÃ§Ã£o tÃ©cnica da arquitetura
+ê¢âÅê¢ââ¬ê¢ââ¬ prj/                             # Projetos (um por cliente/marca)
+ê¢ââ   ê¢ââê¢ââ¬ê¢ââ¬ <projeto>/
+ê¢ââ       ê¢âÅê¢ââ¬ê¢ââ¬ assets/                  # Fotos e mêÂ­dia da marca
+ê¢ââ       ê¢âÅê¢ââ¬ê¢ââ¬ imgs/                    # Imagens de campanha
+ê¢ââ       ê¢ââ   ê¢ââê¢ââ¬ê¢ââ¬ banners/             # Banners (nunca recortados)
+ê¢ââ       ê¢âÅê¢ââ¬ê¢ââ¬ knowledge/               # brand_identity.md, product_campaign.md, platform_guidelines.md
+ê¢ââ       ê¢ââê¢ââ¬ê¢ââ¬ outputs/
+ê¢ââ           ê¢ââê¢ââ¬ê¢ââ¬ <campanha>/          # ê¢â Â Campanhas (visêÂ­veis na UI IMKT3 :5178)
+ê¢ââ               ê¢âÅê¢ââ¬ê¢ââ¬ creative/        # creative_brief.json/.md
+ê¢ââ               ê¢âÅê¢ââ¬ê¢ââ¬ copy/            # narrative.json/.md
+ê¢ââ               ê¢âÅê¢ââ¬ê¢ââ¬ ads/             # layout.json, HTMLs, PNGs
+ê¢ââ               ê¢âÅê¢ââ¬ê¢ââ¬ video/           # scene plans, MP4s
+ê¢ââ               ê¢âÅê¢ââ¬ê¢ââ¬ platforms/       # instagram.json, youtube.json, etc.
+ê¢ââ               ê¢âÅê¢ââ¬ê¢ââ¬ audio/           # narraêÂ§êÂµes geradas
+ê¢ââ               ê¢âÅê¢ââ¬ê¢ââ¬ imgs/            # imagens geradas via API
+ê¢ââ               ê¢âÅê¢ââ¬ê¢ââ¬ logs/            # log por agente
+ê¢ââ               ê¢âÅê¢ââ¬ê¢ââ¬ media_urls.json  # URLs pêÂºblicas do Supabase
+ê¢ââ               ê¢ââê¢ââ¬ê¢ââ¬ Publish *.md     # guia de publicaêÂ§êÂ£o
+ê¢ââ
+ê¢âÅê¢ââ¬ê¢ââ¬ pipeline/                        # Orchestrator + workers do bot
+ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ orchestrator.js              # Enfileira jobs no BullMQ (5 stages)
+ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ worker.js                    # Executa agentes via Claude CLI
+ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ worker-{ad-creative,video-pro,video-gatilhos,video-report}.js
+ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ render-video-ffmpeg.js       # Renderiza vêÂ­deo com ffmpeg
+ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ render-video.js              # Renderiza vêÂ­deo com Remotion
+ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ generate-image-{kie,pollinations,inemaimg,piramyd}.js
+ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ render-slide-png.js          # HTML ê¢â â PNG via Playwright
+ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ supabase-upload.js           # Upload para Supabase Storage
+ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ publish_now.js               # PublicaêÂ§êÂ£o genêÂ©rica em todas as plataformas
+ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ queues.js / redis.js         # ConfiguraêÂ§êÂ£o BullMQ + Redis
+ê¢ââ   ê¢ââê¢ââ¬ê¢ââ¬ payloads/                    # JSONs de campanha de exemplo
+ê¢ââ
+ê¢âÅê¢ââ¬ê¢ââ¬ telegram/
+ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ bot.js                       # Comandos, fluxo, aprovaêÂ§êÂµes
+ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ session.js                   # SessêÂ£o por chat
+ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ formatter.js, media.js, config.js
+ê¢ââ
+ê¢âÅê¢ââ¬ê¢ââ¬ ui/                              # UI IMKT3 read-only (porta 5178)
+ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ server.js                    # /api/campaigns + /api/config
+ê¢ââ   ê¢ââê¢ââ¬ê¢ââ¬ public/{index.html, app.js, styles.css}
+ê¢ââ
+ê¢âÅê¢ââ¬ê¢ââ¬ skills/                          # Specs dos agentes (SKILL.md cada)
+ê¢âÅê¢ââ¬ê¢ââ¬ media/                           # MêÂ³dulo multi-provider (TTS/SFX/mêÂºsica helpers + voice-refs)
+ê¢âÅê¢ââ¬ê¢ââ¬ remotion-ad/                     # Projeto Remotion
+ê¢âÅê¢ââ¬ê¢ââ¬ doc/                             # DocumentaêÂ§êÂ£o
+ê¢âÅê¢ââ¬ê¢ââ¬ .env.example                     # Template de variêÂ¡veis
+ê¢ââê¢ââ¬ê¢ââ¬ CLAUDE.md                        # DocumentaêÂ§êÂ£o têÂ©cnica da arquitetura
 ```
 
-**Nota:** `prj/inema/videos/` (vÃ­deos autorais) **nÃ£o fica mais aqui** â€” migrou pra `~/projetos/mkvideos/output/videos/`.
+**Nota:** `prj/inema/videos/` (vêÂ­deos autorais) **nêÂ£o fica mais aqui** ê¢â¬â migrou pra `~/projetos/mkvideos/output/videos/`.
 
 ---
 
@@ -458,13 +458,13 @@ timesmkt3/
 | `/enviar <campanha> [tipo]` | Recebe arquivos (imagens, videos, audio, copy, tudo) |
 | `/modos [etapa] [humano\|agente\|auto]` | Configura modos de aprovacao |
 | `/rerun <campanha> [stage]` | Reprocessa stages (mostra config antes de rodar) |
-| `/loterun <c1,c2,...> <etapas>` | Rerun em sÃ©rie para vÃ¡rias campanhas |
+| `/loterun <c1,c2,...> <etapas>` | Rerun em sêÂ©rie para vêÂ¡rias campanhas |
 | `/continue <campanha>` | Continua campanha de onde parou |
 | `/cancel` | Cancela pipeline ativo |
 | `/aprovar` | Re-verifica aprovacoes pendentes |
 | `/lote` | Ajuda de lotes |
 | `/lotequick <ativos\|todos\|campanhas ...> [qtd] fonte <tipo> [modo <enxuto\|normal>]` | Batch quick |
-| `/lotecontinue <batch_id>` | Retoma lote apÃ³s erro |
+| `/lotecontinue <batch_id>` | Retoma lote apêÂ³s erro |
 | `/import <campanhas> <origem>` | Copia assets para `imports/` |
 
 ### Painel de Briefing
@@ -473,7 +473,7 @@ Ao iniciar campanha, o bot mostra tabela de config:
 
 ```
 Config       Atual         Opcoes
-â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬
   Fonte imgs brand          brand / api / free / screenshot
   Provider   KIE            kie / pollinations
   Modelo     Z-Image        z-image / flux / flux-2 / seedream
@@ -492,7 +492,7 @@ Config       Atual         Opcoes
 
 Digite o comando para alterar (ex: `pro`, `narrador bella`, `modelo flux`). `sim` para rodar, `nao` para cancelar.
 
-### /rerun â€” Reprocessar Etapas
+### /rerun ê¢â¬â Reprocessar Etapas
 
 ```bash
 /rerun c0038 3 pro              # refazer video pro
@@ -502,7 +502,7 @@ Digite o comando para alterar (ex: `pro`, `narrador bella`, `modelo flux`). `sim
 /rerun c0038 3 pro cleanall     # limpar tudo (plan+img+audio)
 ```
 
-### /lotequick â€” Batch Quick
+### /lotequick ê¢â¬â Batch Quick
 
 Comando:
 
@@ -521,20 +521,20 @@ Exemplos:
 
 Regras:
 
-- `ativos` usa apenas campanhas nÃ£o arquivadas
+- `ativos` usa apenas campanhas nêÂ£o arquivadas
 - `todos` inclui arquivadas
-- `campanhas ...` e lista explÃ­cita respeitam os IDs informados, mesmo se estiverem arquivados
-- `fonte solido #0D0D0D` gera slides tipogrÃ¡ficos via `ad_creative_designer`; depois o `video_quick` usa esses PNGs
+- `campanhas ...` e lista explêÂ­cita respeitam os IDs informados, mesmo se estiverem arquivados
+- `fonte solido #0D0D0D` gera slides tipogrêÂ¡ficos via `ad_creative_designer`; depois o `video_quick` usa esses PNGs
 - `modo enxuto` usa quick otimizado para lote
 - `modo normal` usa o quick completo
 - O lote grava manifesto e estado em `prj/<projeto>/imports/<batch>/`
-- Os vÃ­deos finais continuam na campanha original e tambÃ©m sÃ£o copiados para `imports/<batch>/videos/`
+- Os vêÂ­deos finais continuam na campanha original e tambêÂ©m sêÂ£o copiados para `imports/<batch>/videos/`
 
 Flags: `cleanplan`, `cleanimg`, `cleanaudio`, `cleanall`
 
-### /loterun â€” Rerun em SÃ©rie (mÃºltiplas campanhas)
+### /loterun ê¢â¬â Rerun em SêÂ©rie (mêÂºltiplas campanhas)
 
-Aplica a mesma operaÃ§Ã£o do `/rerun` em vÃ¡rias campanhas, uma por vez. Ãštil para gerar vÃ¡rios vÃ­deos Pro, re-renderizar imagens em lote, ou refazer plataformas para muitas campanhas.
+Aplica a mesma operaêÂ§êÂ£o do `/rerun` em vêÂ¡rias campanhas, uma por vez. êÅ¡til para gerar vêÂ¡rios vêÂ­deos Pro, re-renderizar imagens em lote, ou refazer plataformas para muitas campanhas.
 
 Comando:
 
@@ -555,11 +555,11 @@ Exemplos:
 
 Comportamento:
 
-- ConfirmaÃ§Ã£o `sim`/`nÃ£o` antes de iniciar (mostra a lista de campanhas + config da primeira)
-- Roda **em sÃ©rie** (uma por vez, aguarda a anterior terminar)
-- NotificaÃ§Ãµes de progresso: `â–¶ N/total` / `âœ… N/total` / `âŒ N/total`
-- Se uma falhar, **segue para a prÃ³xima** por padrÃ£o
-- Resumo no final: `Lote rerun concluÃ­do â€” X/Y OK. Falhas: ...`
+- ConfirmaêÂ§êÂ£o `sim`/`nêÂ£o` antes de iniciar (mostra a lista de campanhas + config da primeira)
+- Roda **em sêÂ©rie** (uma por vez, aguarda a anterior terminar)
+- NotificaêÂ§êÂµes de progresso: `ê¢âÂ¶ N/total` / `ê¢Åâ¦ N/total` / `ê¢ÂÅ N/total`
+- Se uma falhar, **segue para a prêÂ³xima** por padrêÂ£o
+- Resumo no final: `Lote rerun concluêÂ­do ê¢â¬â X/Y OK. Falhas: ...`
 
 Tambem e possivel ajustar a fonte antes de confirmar com `sim`:
 
@@ -581,49 +581,49 @@ fonte brand
 
 ## UI IMKT3 (browser, read-only)
 
-Painel web isolado para inspecionar **campanhas** e **config** sem tocar no pipeline. **NÃ£o roda nada, nÃ£o edita nada** â€” sÃ³ lÃª arquivos.
+Painel web isolado para inspecionar **campanhas** e **config** sem tocar no pipeline. **NêÂ£o roda nada, nêÂ£o edita nada** ê¢â¬â sêÂ³ lêÂª arquivos.
 
 ```bash
 npm run ui                                  # http://0.0.0.0:5178 (LAN ok)
 PORT=5180 npm run ui                        # porta custom
-TIMESMKT_UI_HOST=127.0.0.1 npm run ui       # restringir sÃ³ ao localhost
+TIMESMKT_UI_HOST=127.0.0.1 npm run ui       # restringir sêÂ³ ao localhost
 ```
 
 **Acesso:** `http://127.0.0.1:5178`
 
 **Endpoints (todos GET):**
-- `GET /` â€” interface
-- `GET /api/campaigns` â€” todas as campanhas em `prj/*/outputs/*` com payload, contagens, previews
-- `GET /api/config` â€” versÃ£o, deps, scripts, skills, knowledge files, head do `CLAUDE.md`
-- `GET /api/videos` â€” placeholder (vÃ­deos autorais vivem em [mkvideos](http://127.0.0.1:5278), nÃ£o aqui)
-- `GET /file?path=<rel>` â€” serve arquivo dentro de `ROOT/` (whitelist de extensÃµes)
+- `GET /` ê¢â¬â interface
+- `GET /api/campaigns` ê¢â¬â todas as campanhas em `prj/*/outputs/*` com payload, contagens, previews
+- `GET /api/config` ê¢â¬â versêÂ£o, deps, scripts, skills, knowledge files, head do `CLAUDE.md`
+- `GET /api/videos` ê¢â¬â placeholder (vêÂ­deos autorais vivem em [mkvideos](http://127.0.0.1:5278), nêÂ£o aqui)
+- `GET /file?path=<rel>` ê¢â¬â serve arquivo dentro de `ROOT/` (whitelist de extensêÂµes)
 
 ### 3 abas no sidebar
 
-| Aba | FunÃ§Ã£o | Default |
+| Aba | FunêÂ§êÂ£o | Default |
 |---|---|---|
-| **Campanhas** | Grid de cards das campanhas (uma por `prj/<projeto>/outputs/<campanha>_<date>/`). Cada card mostra brief, 4 thumbs preview, contadores ads/imgs/vÃ­deos, parÃ¢metros agrupados (imagem Â· vÃ­deo Â· distribuiÃ§Ã£o Â· aprovaÃ§Ã£o Â· skip). BotÃµes abrem modais com todos os ads, imgs, vÃ­deos (player inline), `payload.json`, `Publish*.md`, e `interactive_report.html`. | âœ… ativa |
-| **Config** | VersÃ£o do projeto, dependÃªncias, scripts npm, lista de skills com 1Âª linha do SKILL.md, knowledge md por projeto, head do `CLAUDE.md`. | |
-| **Help** | DocumentaÃ§Ã£o inline da UI: o que cada aba faz, paths usados, link pra mkvideos `:5278`, lista de comandos `npm run *`. | |
+| **Campanhas** | Grid de cards das campanhas (uma por `prj/<projeto>/outputs/<campanha>_<date>/`). Cada card mostra brief, 4 thumbs preview, contadores ads/imgs/vêÂ­deos, parêÂ¢metros agrupados (imagem êÂ· vêÂ­deo êÂ· distribuiêÂ§êÂ£o êÂ· aprovaêÂ§êÂ£o êÂ· skip). BotêÂµes abrem modais com todos os ads, imgs, vêÂ­deos (player inline), `payload.json`, `Publish*.md`, e `interactive_report.html`. | ê¢Åâ¦ ativa |
+| **Config** | VersêÂ£o do projeto, dependêÂªncias, scripts npm, lista de skills com 1êÂª linha do SKILL.md, knowledge md por projeto, head do `CLAUDE.md`. | |
+| **Help** | DocumentaêÂ§êÂ£o inline da UI: o que cada aba faz, paths usados, link pra mkvideos `:5278`, lista de comandos `npm run *`. | |
 
 **Filtros (topo):** busca livre (nome / data / projeto) + dropdown de projeto.
 
 **Garantias de isolamento:**
-- Zero deps externas (sÃ³ `http`, `fs`, `path` do Node)
+- Zero deps externas (sêÂ³ `http`, `fs`, `path` do Node)
 - Zero `spawn` / `exec` / `child_process`
 - Zero `fs.write*` (server retorna 405 em qualquer POST/PUT/DELETE)
 - `safeResolve` bloqueia path traversal
-- Whitelist de extensÃµes em `/file` (img/vÃ­deo/json/md/log/etc)
+- Whitelist de extensêÂµes em `/file` (img/vêÂ­deo/json/md/log/etc)
 
 Arquivos: `ui/server.js`, `ui/public/{index.html, app.js, styles.css}`. Apagar `ui/` + remover o script `ui` do `package.json` zera 100% do recurso.
 
 ---
 
-## Templates Standalone (Factory CLI) â€” agora em mkvideos
+## Templates Standalone (Factory CLI) ê¢â¬â agora em mkvideos
 
-Os vÃ­deos autorais (CriaProf, GERTRAN, DarkStory, Storytree, CriaProf-CTA, Comic-A) **migraram pra `~/projetos/mkvideos/`** em 2026-05-06. NÃ£o vivem mais aqui.
+Os vêÂ­deos autorais (CriaProf, GERTRAN, DarkStory, Storytree, CriaProf-CTA, Comic-A) **migraram pra `~/projetos/mkvideos/`** em 2026-05-06. NêÂ£o vivem mais aqui.
 
-Para gerar vÃ­deo autoral:
+Para gerar vêÂ­deo autoral:
 ```bash
 cd ~/projetos/mkvideos
 node gen-criaprof.js <slug>
@@ -632,9 +632,9 @@ node gen-storytree-happy.js
 # etc.
 ```
 
-Ver vÃ­deos gerados: `http://127.0.0.1:5278` (UI mkvideos).
+Ver vêÂ­deos gerados: `http://127.0.0.1:5278` (UI mkvideos).
 
-> **Para vÃ­deos via bot Telegram** (campanhas), continue usando `/campanha` neste repo â€” o pipeline 5-stages roda `worker-video-quick.js` / `worker-video-pro.js` automaticamente.
+> **Para vêÂ­deos via bot Telegram** (campanhas), continue usando `/campanha` neste repo ê¢â¬â o pipeline 5-stages roda `worker-video-quick.js` / `worker-video-pro.js` automaticamente.
 
 ---
 
@@ -731,27 +731,27 @@ Teste simples do fluxo com fallback de pesquisa:
 /campanha teste_local --platforms instagram --images 2 --videos 0 --img-source brand --skip-research
 ```
 
-Quando o bot enviar a confirmaÃ§Ã£o, responder:
+Quando o bot enviar a confirmaêÂ§êÂ£o, responder:
 
 ```text
 sim
 ```
 
 Validar:
-- stage 1 avanÃ§a mesmo com `skip_research`
+- stage 1 avanêÂ§a mesmo com `skip_research`
 - o sistema gera `research_results.json` e `creative_brief.json` simulados
 - a campanha segue para imagens sem travar no monitor
 
-Teste mais forte para validar mÃºltiplos skips:
+Teste mais forte para validar mêÂºltiplos skips:
 
 ```text
 /campanha teste_skips --platforms instagram,threads --images 2 --videos 1 --skip-research --skip-image
 ```
 
 Validar:
-- stage 1 nÃ£o trava
+- stage 1 nêÂ£o trava
 - stage 2 gera fallback de `skip_image`
-- `video_quick` nÃ£o roda sem `ads` reais
+- `video_quick` nêÂ£o roda sem `ads` reais
 - plataformas continuam com os artefatos simulados
 
 Para acompanhar localmente:
@@ -769,9 +769,9 @@ Teste do lote quick:
 
 Validar:
 - o bot mostra `Modo: enxuto`
-- campanhas explÃ­citas sÃ£o respeitadas
+- campanhas explêÂ­citas sêÂ£o respeitadas
 - no `solid`, o `Ad Creative Designer` roda antes do `Video Quick`
-- o manifesto do lote Ã© salvo em `imports/` com `command_text`, `quick_mode`, `source_spec` e `selected_campaigns`
+- o manifesto do lote êÂ© salvo em `imports/` com `command_text`, `quick_mode`, `source_spec` e `selected_campaigns`
 
 ### 5.1 Timeout de aprovacao e retomada
 
@@ -838,12 +838,12 @@ npm run media:status
 
 ## Roadmap v5
 
-- ~~Fila multi-campanha por chat no Telegram~~ â€” entregue parcialmente via `/loterun` (sÃ©rie) e `/lotequick` (batch quick). Falta: fila realmente paralela entre chats.
+- ~~Fila multi-campanha por chat no Telegram~~ ê¢â¬â entregue parcialmente via `/loterun` (sêÂ©rie) e `/lotequick` (batch quick). Falta: fila realmente paralela entre chats.
 - Status por campanha: `/status` listando mais de uma campanha ativa ou enfileirada no mesmo chat.
-- AprovaÃ§Ãµes por campanha: respostas de aprovacao, `/continue`, `/rerun` e `/cancel` sempre vinculadas explicitamente a uma campanha, sem confundir contextos.
+- AprovaêÂ§êÂµes por campanha: respostas de aprovacao, `/continue`, `/rerun` e `/cancel` sempre vinculadas explicitamente a uma campanha, sem confundir contextos.
 - Publicacao em fila de producao para clips `yt-pub-lives`: permitir enfileirar clips para processamento e publicacao ordenada nesse destino.
 - Suporte a OpenRouter no v5: permitir usar OpenRouter no lugar do Claude para os agentes do pipeline (sem mexer no v4), habilitando `/model` com aliases `qwen36`, `qwen35` e `qwen25` e apontando para o `OPENROUTER_BASE_URL`/`OPENROUTER_API_KEY` configurados no `.env`.
-- Garantia de Ã¡udio em Stage 3: renderizadores quick/pro vÃ£o falhar explicitamente quando a narraÃ§Ã£o exigida estiver ausente para que o bot reporte o erro em vez de entregar vÃ­deos silenciosos.
+- Garantia de êÂ¡udio em Stage 3: renderizadores quick/pro vêÂ£o falhar explicitamente quando a narraêÂ§êÂ£o exigida estiver ausente para que o bot reporte o erro em vez de entregar vêÂ­deos silenciosos.
 
 ---
 
@@ -851,17 +851,17 @@ npm run media:status
 
 | Documento | Conteudo |
 |---|---|
-| **[doc/sistema.md](doc/sistema.md)** | **VisÃ£o geral pÃºblica â€” comece por aqui** |
-| [CLAUDE.md](CLAUDE.md) | Arquitetura tecnica completa + versionamento + operaÃ§Ã£o |
+| **[doc/sistema.md](doc/sistema.md)** | **VisêÂ£o geral pêÂºblica ê¢â¬â comece por aqui** |
+| [CLAUDE.md](CLAUDE.md) | Arquitetura tecnica completa + versionamento + operaêÂ§êÂ£o |
 | [doc/resumo-projeto.md](doc/resumo-projeto.md) | Resumo do projeto |
 | [doc/pipeline-aprovacoes.md](doc/pipeline-aprovacoes.md) | Pipeline e fluxo de aprovacoes |
 | [doc/agentes-criacao.md](doc/agentes-criacao.md) | Agentes de criacao (stages 1-3) |
 | [doc/agentes-distribuicao.md](doc/agentes-distribuicao.md) | Agentes de plataforma e distribuicao (stages 4-5) |
-| [doc/video-pro-pipeline-completo.md](doc/video-pro-pipeline-completo.md) | Video Pro â€” pipeline completo |
-| [doc/import-worker-campanhas.md](doc/import-worker-campanhas.md) | Comando `/import` â€” lotes de assets |
-| [doc/modulos.md](doc/modulos.md) | Mapa de todos os mÃ³dulos (`pipeline/` e `skills/`) |
-| [skills/video-art-direction/SKILL.md](skills/video-art-direction/SKILL.md) | Video Art Direction â€” 12 presets de estilo visual |
+| [doc/video-pro-pipeline-completo.md](doc/video-pro-pipeline-completo.md) | Video Pro ê¢â¬â pipeline completo |
+| [doc/import-worker-campanhas.md](doc/import-worker-campanhas.md) | Comando `/import` ê¢â¬â lotes de assets |
+| [doc/modulos.md](doc/modulos.md) | Mapa de todos os mêÂ³dulos (`pipeline/` e `skills/`) |
+| [skills/video-art-direction/SKILL.md](skills/video-art-direction/SKILL.md) | Video Art Direction ê¢â¬â 12 presets de estilo visual |
 
 ---
 
-Projeto adaptado da comunidade INEMA TDS - Marca Arckhe
+Projeto  - ARCKHÉe
