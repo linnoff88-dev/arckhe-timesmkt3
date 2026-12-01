@@ -75,7 +75,7 @@ curl -X POST http://127.0.0.1:7860/tts/vc \
 
 ## Rodar via pm2 (produçêo)
 
-Já configurado em `timesmkt3/ecosystem.config.cjs` como app `timesmkt3-tts-daemon`.
+Já configurado em `arckhe-timesmkt3/ecosystem.config.cjs` como app `timesmkt3-tts-daemon`.
 
 ```bash
 cd /home/nmaldaner/projetos/timesmkt3

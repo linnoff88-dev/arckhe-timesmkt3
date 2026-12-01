@@ -94,7 +94,7 @@ async function renderChartPNG(opts) {
   const textColor = colors.text || '#FFFFFF';
   const gridColor = colors.grid || 'rgba(255,255,255,0.1)';
 
-  const defaultPalette = [primary, '#00FF88', accent, '#FF6B6B', '#A78BFA', '#F472B6', '#34D399', '#FBBF24'];
+  const defaultPalette = [primary, '#00FF88', accent, '#FF6B6B', '#A78BFA', '#F472B6', '#34D399', '#AA85B1'];
   const dataWithColors = chart_data.map((d, i) => ({
     ...d,
     color: d.color || defaultPalette[i % defaultPalette.length],

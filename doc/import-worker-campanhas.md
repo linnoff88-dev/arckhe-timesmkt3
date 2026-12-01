@@ -8,7 +8,7 @@ com um `manifest.json`.
 ## Estrutura
 
 ```text
-timesmkt3/
+arckhe-timesmkt3/
   imports/
     lote-dia-das-maes/
       manifest.json

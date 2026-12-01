@@ -15,7 +15,7 @@ Tudo o mais (ffmpeg, chromium, Claude CLI, Node 20) vai dentro da image.
 ## Sequência primeira vez
 
 ```bash
-git clone https://github.com/linnoff88-dev/timesmkt3.git
+git clone https://github.com/linnoff88-dev/arckhe-timesmkt3.git
 cd timesmkt3
 ./setup full
 ```
