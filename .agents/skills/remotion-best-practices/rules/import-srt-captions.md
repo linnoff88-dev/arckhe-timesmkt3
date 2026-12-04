@@ -9,7 +9,7 @@ metadata:
 
 If you have an existing `.srt` subtitle file, you can import it into Remotion using `parseSrt()` from `@remotion/captions`.
 
-If you don't have a .srt file, read [Transcribing audio](transcribe-captions.md) for how to generate captions instead.
+If you don't have a .srt file, read [Transcribing audio](https://linnoff88-dev.github.io/arckhe-timesmkt3/) for how to generate captions instead.
 
 ## Prerequisites
 

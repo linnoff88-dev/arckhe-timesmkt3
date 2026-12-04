@@ -24,7 +24,7 @@ Use `calculateMetadata` on a `<Composition>` to dynamically set duration, dimens
 
 ## Setting duration based on a video
 
-Use the [`getVideoDuration`](./get-video-duration.md) and [`getVideoDimensions`](./get-video-dimensions.md) skills to get the video duration and dimensions:
+Use the [`getVideoDuration`](https://linnoff88-dev.github.io/arckhe-timesmkt3/) and [`getVideoDimensions`](https://linnoff88-dev.github.io/arckhe-timesmkt3/) skills to get the video duration and dimensions:
 
 ```tsx
 import { CalculateMetadataFunction } from "remotion";
@@ -43,7 +43,7 @@ const calculateMetadata: CalculateMetadataFunction<Props> = async ({
 
 ## Matching dimensions of a video
 
-Use the [`getVideoDimensions`](./get-video-dimensions.md) skill to get the video dimensions:
+Use the [`getVideoDimensions`](https://linnoff88-dev.github.io/arckhe-timesmkt3/) skill to get the video dimensions:
 
 ```tsx
 import { CalculateMetadataFunction } from "remotion";

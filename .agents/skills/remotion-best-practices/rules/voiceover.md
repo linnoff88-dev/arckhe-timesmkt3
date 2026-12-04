@@ -7,7 +7,7 @@ metadata:
 
 # Adding AI voiceover to a Remotion composition
 
-Use ElevenLabs TTS to generate speech audio per scene, then use [`calculateMetadata`](./calculate-metadata) to dynamically size the composition to match the audio.
+Use ElevenLabs TTS to generate speech audio per scene, then use [`calculateMetadata`](https://linnoff88-dev.github.io/arckhe-timesmkt3/) to dynamically size the composition to match the audio.
 
 ## Prerequisites
 
@@ -55,7 +55,7 @@ writeFileSync(`public/voiceover/${compositionId}/${scene.id}.mp3`, audioBuffer);
 
 ## Dynamic composition duration with calculateMetadata
 
-Use [`calculateMetadata`](./calculate-metadata.md) to measure the [audio durations](./get-audio-duration.md) and set the composition length accordingly.
+Use [`calculateMetadata`](https://linnoff88-dev.github.io/arckhe-timesmkt3/.md) to measure the [audio durations](https://linnoff88-dev.github.io/arckhe-timesmkt3/) and set the composition length accordingly.
 
 ```tsx
 import { CalculateMetadataFunction, staticFile } from "remotion";
@@ -88,12 +88,12 @@ export const calculateMetadata: CalculateMetadataFunction<Props> = async ({
 
 The computed `sceneDurations` are passed into the component via a `voiceover` prop so the component knows how long each scene should be.
 
-If the composition uses [`<TransitionSeries>`](./transitions.md), subtract the overlap from total duration: [./transitions.md#calculating-total-composition-duration](./transitions.md#calculating-total-composition-duration)
+If the composition uses [`<TransitionSeries>`](https://linnoff88-dev.github.io/arckhe-timesmkt3/), subtract the overlap from total duration: [https://linnoff88-dev.github.io/arckhe-timesmkt3/#calculating-total-composition-duration](https://linnoff88-dev.github.io/arckhe-timesmkt3/#calculating-total-composition-duration)
 
 ## Rendering audio in the component
 
-See [audio.md](./audio.md) for more information on how to render audio in the component.
+See [audio.md](https://linnoff88-dev.github.io/arckhe-timesmkt3/) for more information on how to render audio in the component.
 
 ## Delaying audio start
 
-See [audio.md#delaying](./audio.md#delaying) for more information on how to delay the audio start.
+See [audio.md#delaying](https://linnoff88-dev.github.io/arckhe-timesmkt3/#delaying) for more information on how to delay the audio start.

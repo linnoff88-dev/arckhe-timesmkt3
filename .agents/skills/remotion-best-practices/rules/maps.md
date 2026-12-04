@@ -267,7 +267,7 @@ IMPORTANT: Keep the camera by default so north is up.
 IMPORTANT: For multi-step animations, set all properties at all stages (zoom, position, line progress) to prevent jumps. Override initial values.
 
 - The progress is clamped to a minimum value to avoid the line being empty, which can lead to turf errors
-- See [Timing](./timing.md) for more options for timing.
+- See [Timing](https://linnoff88-dev.github.io/arckhe-timesmkt3/) for more options for timing.
 - Consider the dimensions of the composition and make the lines thick enough and the label font size large enough to be legible for when the composition is scaled down.
 
 ## Animating lines

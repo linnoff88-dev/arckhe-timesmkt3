@@ -11,7 +11,7 @@ O sistema pesquisa, cria narrativa, gera imagens, produz vídeos, adapta copy pa
 | Repo | Função | UI |
 |---|---|---|
 | **timesmkt3** (este) | Bot Telegram + orchestrator + 5-stage pipeline + workers + UI IMKT3 (read-only) | `:5178` |
-| [**mkvideos**](https://github.com/linnoff88-dev/mkvideos) (`~/projetos/mkvideos`) | Factory standalone de vídeos autorais (CriaProf, GERTRAN, DarkStory, Storytree, etc) | `:5278` |
+| [**mkvideos**](https://github.com/linnoff88-dev/arckhe-mkvideos) (`~/projetos/mkvideos`) | Factory standalone de vídeos autorais (CriaProf, GERTRAN, DarkStory, Storytree, etc) | `:5278` |
 | arckheimg (daemon FastAPI) | Geração de imagem multi-modelo (FLUX/Qwen/ERNIE) | `:8000` |
 | Chatterbox (daemon TTS) | TTS local (rachel/bella) | `:7860` |
 | arckhevox (proxy Freesound) | Library de música/SFX | `:8010` |
