@@ -508,7 +508,7 @@ bot.command('helpvideos', async (ctx) => {
     `  <code>data_story</code> — graficos e dados\n` +
     `  <code>explainer</code> — passos e listas\n` +
     `  <code>narrativo</code> — texto de impacto\n` +
-    `  <code>brand_film</code> — cARCKHÉtografico\n\n` +
+    `  <code>brand_film</code> — cinematografico\n\n` +
     `Uso: <code>/rerun c63 3 pro gatilhos</code>\n` +
     `Detalhes: /helptemplates\n\n` +
 
@@ -557,7 +557,7 @@ bot.command('helptemplates', async (ctx) => {
     `<b>narrativo</b> — Narrativa de impacto\n` +
     `Frases gigantes centralizadas, emocional, Bebas Neue\n\n` +
 
-    `<b>brand_film</b> — CARCKHÉtografico\n` +
+    `<b>brand_film</b> — Cinematografico\n` +
     `Foto domina, texto minimo elegante, lower third\n\n` +
 
     `<b>Como usar:</b>\n` +

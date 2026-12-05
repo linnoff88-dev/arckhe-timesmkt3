@@ -108,7 +108,7 @@ Controlam o `visual_type` de cada cena:
 | `data_story` | Dados/estatísticas | ~60% chart, ~20% card, ~20% foto |
 | `explainer` | Explicar conceitos | ~40% list/card, ~30% foto, ~30% chart |
 | `narrativo` | Narrativa visual | ~50% card, ~30% foto, ~20% chart |
-| `brand_film` | CARCKHÉtográfico | ~70% foto, ~20% card, ~10% chart |
+| `brand_film` | Cinematográfico | ~70% foto, ~20% card, ~10% chart |
 | `report` | Relatório factual | Slides informativos |
 | `gatilhos` | Hooks/ganchos | Slides curtos de impacto |
 

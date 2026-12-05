@@ -82,7 +82,7 @@ Sêo as **specs dos agentes** — prompts, responsabilidades e outputs esperados
 | `agente-revisor` | Avalia saídas e aprova/rejeita automaticamente |
 | `image-generation` | Guia de prompts para geraçêo de imagem |
 | `photography-director` | Direçêo de fotografia para as cenas |
-| `video-art-direction` | 12 presets visuais (cARCKHÉtic, bold, minimal...) |
+| `video-art-direction` | 12 presets visuais (cinematic, bold, minimal...) |
 | `video-composition` | Regras de composiçêo de cena |
 | `video-quick` | Spec específica do modo quick |
 | `video-engineering` | Detalhes técnicos de renderizaçêo |

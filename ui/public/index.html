@@ -1,161 +1,73 @@
-<!doctype html>
-<html lang="pt-BR">
-  <head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>IMKT3 — UI read-only</title>
-    <link rel="stylesheet" href="/" />
-  <style>
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-</style>
-</head>
-  <body>
-    <div class="shell">
-      <aside class="sidebar">
-        <div class="brand">
-          <span class="brand-mark">im</span>
-          <div>
-            <strong>IMKT3</strong>
-            <small id="brandVersion">…</small>
-          </div>
-        </div>
-        <nav class="nav">
-          <button class="nav-item is-active" data-view="campaigns">Campanhas</button>
-          <button class="nav-item" data-view="config">Config</button>
-          <button class="nav-item" data-view="help">Help</button>
-        </nav>
-        <div class="sidebar-footer">
-          <span class="badge">read-only</span>
-          <small id="lastRefresh"></small>
-        </div>
-      </aside>
-
-      <main class="content">
-        <header class="topbar">
-          <h1 id="viewTitle">Campanhas</h1>
-          <div class="topbar-actions">
-            <input type="search" id="searchInput" placeholder="filtrar por nome / data / projeto…" />
-            <select id="projectFilter"><option value="">todos os projetos</option></select>
-            <button id="refreshBtn" type="button">atualizar</button>
-          </div>
-        </header>
-
-        <section id="viewCampaigns" class="view is-active">
-          <div class="stats" id="campaignStats"></div>
-          <div class="campaign-list" id="campaignList"></div>
-        </section>
-
-        <section id="viewConfig" class="view">
-          <div class="config-grid" id="configGrid"></div>
-        </section>
-
-        <section id="viewHelp" class="view">
-          <aside class="help-banner">
-            <div class="help-title">IMKT3 — UI read-only</div>
-            <p>
-              Painel de inspeçêo do <strong>timesmkt3</strong> (bot + orchestrator + workers). Read-only — a UI nêo dispara renders nem modifica nada no disco.
-            </p>
-            <p>
-              Os arquivos sêo lidos diretamente das pastas:
-              <code>prj/&lt;projeto&gt;/outputs/&lt;campanha&gt;_&lt;data&gt;/</code> contém ads, imgs, video, platforms e logs por campanha.
-            </p>
-          </aside>
-
-          <aside class="help-banner">
-            <div class="help-title">Aba Campanhas</div>
-            <p>
-              Cada card é uma campanha gerada pelo bot/orchestrator. Mostra contadores de <strong>ads (PNG)</strong>, <strong>imgs (API)</strong> e <strong>vídeos (mp4)</strong>.
-            </p>
-            <ul class="help-list">
-              <li><strong>Filtro de projeto</strong> (topo) limita às campanhas de um cliente específico.</li>
-              <li><strong>Busca</strong> filtra por nome, task_name, data ou projeto.</li>
-              <li>Cada campanha vive em <code>prj/&lt;projeto&gt;/outputs/&lt;task_name&gt;_&lt;date&gt;/</code>.</li>
-              <li>Clique nos botões <code>ads</code>, <code>imgs</code>, <code>vídeos</code> de cada card pra abrir lightbox/modal.</li>
-            </ul>
-          </aside>
-
-          <aside class="help-banner">
-            <div class="help-title">Aba Config</div>
-            <p>
-              Mostra metadata do projeto: versêo (do <code>package.json</code>), Node, root path. Útil pra confirmar em qual repo/build a UI está apontando.
-            </p>
-          </aside>
-
-          <aside class="help-banner">
-            <div class="help-title">Vídeos do Estúdio (mkVIDEOS)</div>
-            <p>
-              Os <strong>vídeos autorais</strong> (criaprof, gertran, darkstory, storytree, etc) <strong>nêo vivem mais aqui</strong> — foram migrados pro projeto separado <code>~/projetos/mkvideos/</code>.
-            </p>
-            <ul class="help-list">
-              <li>UI dos vídeos: <a href="http://127.0.0.1:5278" target="_blank">http://127.0.0.1:5278</a> (mkVIDEOS · porta 5278)</li>
-              <li>Pra gerar novo vídeo, rode <code>node gen-&lt;tipo&gt;.js</code> no repo do mkvideos.</li>
-            </ul>
-          </aside>
-
-          <aside class="help-banner">
-            <div class="help-title">CLI relacionados (ainda no timesmkt3)</div>
-            <ul class="help-list">
-              <li><code>npm run bot</code> — bot do Telegram (orchestrator de campanhas)</li>
-              <li><code>npm run pipeline:worker</code> — worker BullMQ que processa jobs</li>
-              <li><code>npm run pipeline:run</code> — dispara um payload demo</li>
-              <li><code>npm run pipeline:run:payload &lt;json&gt;</code> — dispara payload inline</li>
-              <li><code>npm run campaign-import:scan</code> — importa campanhas externas</li>
-              <li><code>npm run media:status</code> — status dos provedores de mídia</li>
-              <li><code>npm run check:syntax</code> — checa sintaxe de todos os JS</li>
-              <li><code>npm run ui</code> — esta UI (porta 5178)</li>
-            </ul>
-          </aside>
-        </section>
-      </main>
-    </div>
-
-    <div class="lightbox" id="lightbox" hidden>
-      <button class="lb-close" type="button" data-lb-close aria-label="fechar">×</button>
-      <button class="lb-nav lb-prev" type="button" data-lb-prev aria-label="anterior">‹</button>
-      <button class="lb-nav lb-next" type="button" data-lb-next aria-label="próxima">›</button>
-      <figure class="lb-stage">
-        <img id="lbImg" alt="" />
-        <figcaption id="lbCaption"></figcaption>
-      </figure>
-    </div>
-
-    <div class="modal" id="modal" hidden>
-      <div class="modal-backdrop" data-close></div>
-      <div class="modal-panel">
-        <header class="modal-head">
-          <h2 id="modalTitle"></h2>
-          <button type="button" data-close>×</button>
-        </header>
-        <div class="modal-body" id="modalBody"></div>
-      </div>
-    </div>
-
-    <script src="/"></script>
-  </body>
-</html>
+<!doctype html> <html lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>IMKT3 — UI read-only</title> <link rel="stylesheet" href="/"> <style>@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body> <div class="shell"> <aside class="sidebar"> <div class="brand"> <span class="brand-mark">im</span> <div> <strong>IMKT3</strong> <small id="brandVersion">…</small> </div> </div> <nav class="nav"> <button class="nav-item is-active" data-view="campaigns">Campanhas</button> <button class="nav-item" data-view="config">Config</button> <button class="nav-item" data-view="help">Help</button> </nav> <div class="sidebar-footer"> <span class="badge">read-only</span> <small id="lastRefresh"></small> </div> </aside> <main class="content"> <header class="topbar"> <h1 id="viewTitle">Campanhas</h1> <div class="topbar-actions"> <input type="search" id="searchInput" placeholder="filtrar por nome / data / projeto…"> <select id="projectFilter"><option value="">todos os projetos</option></select> <button id="refreshBtn" type="button">atualizar</button> </div> </header> <section id="viewCampaigns" class="view is-active"> <div class="stats" id="campaignStats"></div> <div class="campaign-list" id="campaignList"></div> </section> <section id="viewConfig" class="view"> <div class="config-grid" id="configGrid"></div> </section> <section id="viewHelp" class="view"> <aside class="help-banner"> <div class="help-title">IMKT3 — UI read-only</div> <p> Painel de inspeção do <strong>timesmkt3</strong> (bot + orchestrator + workers). Read-only — a UI não dispara renders nem modifica nada no disco. </p> <p> Os arquivos são lidos diretamente das pastas: <code>prj/&lt;projeto&gt;/outputs/&lt;campanha&gt;_&lt;data&gt;/</code> contém ads, imgs, video, platforms e logs por campanha. </p> </aside> <aside class="help-banner"> <div class="help-title">Aba Campanhas</div> <p> Cada card é uma campanha gerada pelo bot/orchestrator. Mostra contadores de <strong>ads (PNG)</strong>, <strong>imgs (API)</strong> e <strong>vídeos (mp4)</strong>. </p> <ul class="help-list"> <li><strong>Filtro de projeto</strong> (topo) limita às campanhas de um cliente específico.</li> <li><strong>Busca</strong> filtra por nome, task_name, data ou projeto.</li> <li>Cada campanha vive em <code>prj/&lt;projeto&gt;/outputs/&lt;task_name&gt;_&lt;date&gt;/</code>.</li> <li>Clique nos botões <code>ads</code>, <code>imgs</code>, <code>vídeos</code> de cada card pra abrir lightbox/modal.</li> </ul> </aside> <aside class="help-banner"> <div class="help-title">Aba Config</div> <p> Mostra metadata do projeto: versão (do <code>package.json</code>), Node, root path. Útil pra confirmar em qual repo/build a UI está apontando. </p> </aside> <aside class="help-banner"> <div class="help-title">Vídeos do Estúdio (mkVIDEOS)</div> <p> Os <strong>vídeos autorais</strong> (criaprof, gertran, darkstory, storytree, etc) <strong>não vivem mais aqui</strong> — foram migrados pro projeto separado <code>~/projetos/mkvideos/</code>. </p> <ul class="help-list"> <li>UI dos vídeos: <a href="http://127.0.0.1:5278" target="_blank">http://127.0.0.1:5278</a> (mkVIDEOS · porta 5278)</li> <li>Pra gerar novo vídeo, rode <code>node gen-&lt;tipo&gt;.js</code> no repo do mkvideos.</li> </ul> </aside> <aside class="help-banner"> <div class="help-title">CLI relacionados (ainda no timesmkt3)</div> <ul class="help-list"> <li><code>npm run bot</code> — bot do Telegram (orchestrator de campanhas)</li> <li><code>npm run pipeline:worker</code> — worker BullMQ que processa jobs</li> <li><code>npm run pipeline:run</code> — dispara um payload demo</li> <li><code>npm run pipeline:run:payload &lt;json&gt;</code> — dispara payload inline</li> <li><code>npm run campaign-import:scan</code> — importa campanhas externas</li> <li><code>npm run media:status</code> — status dos provedores de mídia</li> <li><code>npm run check:syntax</code> — checa sintaxe de todos os JS</li> <li><code>npm run ui</code> — esta UI (porta 5178)</li> </ul> </aside> </section> </main> </div> <div class="lightbox" id="lightbox" hidden> <button class="lb-close" type="button" data-lb-close aria-label="fechar">×</button> <button class="lb-nav lb-prev" type="button" data-lb-prev aria-label="anterior">‹</button> <button class="lb-nav lb-next" type="button" data-lb-next aria-label="próxima">›</button> <figure class="lb-stage"> <img id="lbImg" alt=""> <figcaption id="lbCaption"></figcaption> </figure> </div> <div class="modal" id="modal" hidden> <div class="modal-backdrop" data-close></div> <div class="modal-panel"> <header class="modal-head"> <h2 id="modalTitle"></h2> <button type="button" data-close>×</button> </header> <div class="modal-body" id="modalBody"></div> </div> </div> <script src="/"></script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

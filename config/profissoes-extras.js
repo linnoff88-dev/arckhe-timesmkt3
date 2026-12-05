@@ -58,7 +58,7 @@ const profissoes = [
       { era: 'FUT', subject: 'Modern monitor displaying AI arrhythmia-detection overlay on a high-res ECG' },
       { era: 'FUT', subject: 'Cardiologist hand swiping an AI-interpreted ECG on a clinic tablet' },
       { era: 'FUT', subject: 'Close-up of a wearable heart patch with continuous AI analysis on a phone' },
-      { era: 'FUT', subject: 'CARCKHÉtic wide shot of a modern cardiology clinic integrating classic expertise and AI' },
+      { era: 'FUT', subject: 'Cinematic wide shot of a modern cardiology clinic integrating classic expertise and AI' },
     ],
   },
 
@@ -110,7 +110,7 @@ const profissoes = [
       { era: 'MID', subject: 'A laptop showing a pediatric teleconsultation with a child visible on screen' },
       { era: 'FUT', subject: 'Modern tablet showing AI developmental-screening checklist with progress visualizations' },
       { era: 'FUT', subject: 'Pediatrician using an AI skin-rash classifier on a phone held over a child\'s arm' },
-      { era: 'FUT', subject: 'CARCKHÉtic wide shot of a modern bright pediatric clinic integrating care and AI tools' },
+      { era: 'FUT', subject: 'Cinematic wide shot of a modern bright pediatric clinic integrating care and AI tools' },
     ],
   },
 
@@ -161,7 +161,7 @@ const profissoes = [
       { era: 'MID', subject: 'A laptop showing a remote gynecology teleconsultation with patient visible' },
       { era: 'FUT', subject: 'Modern monitor displaying AI ultrasound analysis overlaid on a fetal 3D scan' },
       { era: 'FUT', subject: 'Gynecologist reviewing an AI prenatal-assistant dashboard on a tablet' },
-      { era: 'FUT', subject: 'CARCKHÉtic wide shot of a modern women\'s-health clinic integrating care and AI tools' },
+      { era: 'FUT', subject: 'Cinematic wide shot of a modern women\'s-health clinic integrating care and AI tools' },
     ],
   },
 
@@ -213,7 +213,7 @@ const profissoes = [
       { era: 'MID', subject: 'A laptop showing a remote veterinary teleconsultation with a pet on screen' },
       { era: 'FUT', subject: 'Modern monitor displaying AI veterinary x-ray analysis with highlighted areas' },
       { era: 'FUT', subject: 'Veterinarian using a smartphone AI skin-condition classifier on a dog\'s coat' },
-      { era: 'FUT', subject: 'CARCKHÉtic wide shot of a modern veterinary clinic integrating pet care and AI tools' },
+      { era: 'FUT', subject: 'Cinematic wide shot of a modern veterinary clinic integrating pet care and AI tools' },
     ],
   },
 
@@ -264,7 +264,7 @@ const profissoes = [
       { era: 'MID', subject: 'A laptop showing a remote wellness consultation during 2020s' },
       { era: 'FUT', subject: 'Modern tablet showing AI body-scan analysis with muscle tension heatmap' },
       { era: 'FUT', subject: 'Massage therapist reviewing AI pressure-point recommendations on a tablet' },
-      { era: 'FUT', subject: 'CARCKHÉtic wide shot of a modern serene massage studio integrating tradition and AI' },
+      { era: 'FUT', subject: 'Cinematic wide shot of a modern serene massage studio integrating tradition and AI' },
     ],
   },
 
@@ -315,7 +315,7 @@ const profissoes = [
       { era: 'MID', subject: 'A laptop showing a prenatal teleconsultation with an expectant mother on screen' },
       { era: 'FUT', subject: 'Modern tablet displaying AI labor-progression monitoring with fetal heart rate' },
       { era: 'FUT', subject: 'Midwife reviewing AI maternal-wellbeing dashboard beside a traditional birthing suite' },
-      { era: 'FUT', subject: 'CARCKHÉtic wide shot of a modern humanized birthing center integrating tradition and AI' },
+      { era: 'FUT', subject: 'Cinematic wide shot of a modern humanized birthing center integrating tradition and AI' },
     ],
   },
 
@@ -370,7 +370,7 @@ const profissoes = [
       { era: 'MID', subject: 'Close-up of a tablet displaying an academic PDF in a library' },
       { era: 'FUT', subject: 'Modern monitor showing AI academic research assistant with citation graph' },
       { era: 'FUT', subject: 'Professor reviewing AI paper-summarizer on a tablet beside classic books' },
-      { era: 'FUT', subject: 'CARCKHÉtic wide shot of a modern university office integrating books and AI research' },
+      { era: 'FUT', subject: 'Cinematic wide shot of a modern university office integrating books and AI research' },
     ],
   },
 
@@ -422,7 +422,7 @@ const profissoes = [
       { era: 'MID', subject: 'A laptop showing a remote math class during 2020s with equations on screen' },
       { era: 'FUT', subject: 'Modern smartboard showing AI step-by-step math solver for a student problem' },
       { era: 'FUT', subject: 'Math teacher reviewing AI-generated personalized exercises on a tablet' },
-      { era: 'FUT', subject: 'CARCKHÉtic wide shot of a modern math classroom integrating chalk tradition and AI' },
+      { era: 'FUT', subject: 'Cinematic wide shot of a modern math classroom integrating chalk tradition and AI' },
     ],
   },
 
@@ -474,7 +474,7 @@ const profissoes = [
       { era: 'MID', subject: 'A laptop showing a remote fitness class during 2020s' },
       { era: 'FUT', subject: 'Modern tablet displaying AI movement-analysis with posture detection skeleton' },
       { era: 'FUT', subject: 'PE teacher analyzing AI pose-analysis app on a smartphone during training' },
-      { era: 'FUT', subject: 'CARCKHÉtic wide shot of a modern school gym integrating coaching tradition and AI' },
+      { era: 'FUT', subject: 'Cinematic wide shot of a modern school gym integrating coaching tradition and AI' },
     ],
   },
 
@@ -526,7 +526,7 @@ const profissoes = [
       { era: 'MID', subject: 'A laptop showing a remote reading group during 2020s with participants on screen' },
       { era: 'FUT', subject: 'Modern tablet showing AI personalized book-recommendation dashboard with user history' },
       { era: 'FUT', subject: 'Librarian using AI natural-language search on a tablet beside classic book shelves' },
-      { era: 'FUT', subject: 'CARCKHÉtic wide shot of a modern library integrating books tradition and AI tools' },
+      { era: 'FUT', subject: 'Cinematic wide shot of a modern library integrating books tradition and AI tools' },
     ],
   },
 
@@ -577,7 +577,7 @@ const profissoes = [
       { era: 'MID', subject: 'A laptop showing a remote school council meeting during 2020s' },
       { era: 'FUT', subject: 'Modern monitor displaying AI school-analytics dashboard with student risk heatmap' },
       { era: 'FUT', subject: 'Coordinator reviewing AI early-dropout detection tool on a laptop with warm expression' },
-      { era: 'FUT', subject: 'CARCKHÉtic wide shot of a modern school coordination office integrating tradition and AI' },
+      { era: 'FUT', subject: 'Cinematic wide shot of a modern school coordination office integrating tradition and AI' },
     ],
   },
 
@@ -632,7 +632,7 @@ const profissoes = [
       { era: 'MID', subject: 'A laptop showing a remote hearing during 2020s with participants on screen' },
       { era: 'FUT', subject: 'Modern monitor showing AI legal-research with highlighted precedents' },
       { era: 'FUT', subject: 'Judge reviewing AI decision-drafting tool on a laptop beside classic code books' },
-      { era: 'FUT', subject: 'CARCKHÉtic wide shot of a modern courtroom integrating judicial tradition and AI' },
+      { era: 'FUT', subject: 'Cinematic wide shot of a modern courtroom integrating judicial tradition and AI' },
     ],
   },
 
@@ -684,7 +684,7 @@ const profissoes = [
       { era: 'MID', subject: 'A laptop showing a remote victim hearing during 2020s' },
       { era: 'FUT', subject: 'Modern monitor showing AI investigation pattern-recognition with evidence graph' },
       { era: 'FUT', subject: 'Police chief reviewing AI facial-recognition and case-linking on a tablet' },
-      { era: 'FUT', subject: 'CARCKHÉtic wide shot of a modern police station integrating investigation tradition and AI' },
+      { era: 'FUT', subject: 'Cinematic wide shot of a modern police station integrating investigation tradition and AI' },
     ],
   },
 
@@ -736,7 +736,7 @@ const profissoes = [
       { era: 'MID', subject: 'A smartphone showing a tax-code reference app in an office' },
       { era: 'FUT', subject: 'Modern monitor showing AI tax-fraud detection tool with highlighted anomalies' },
       { era: 'FUT', subject: 'Auditor reviewing AI invoice-analysis on a laptop with risk scores on screen' },
-      { era: 'FUT', subject: 'CARCKHÉtic wide shot of a modern tax authority office integrating paper and AI tools' },
+      { era: 'FUT', subject: 'Cinematic wide shot of a modern tax authority office integrating paper and AI tools' },
     ],
   },
 
@@ -788,7 +788,7 @@ const profissoes = [
       { era: 'MID', subject: 'A laptop showing a remote client financial consultation during 2020s' },
       { era: 'FUT', subject: 'Modern monitor displaying AI portfolio-optimization tool with risk/reward curves' },
       { era: 'FUT', subject: 'Financial consultant reviewing AI market-sentiment analysis on a laptop' },
-      { era: 'FUT', subject: 'CARCKHÉtic wide shot of a modern financial office integrating market expertise and AI' },
+      { era: 'FUT', subject: 'Cinematic wide shot of a modern financial office integrating market expertise and AI' },
     ],
   },
 
@@ -843,7 +843,7 @@ const profissoes = [
       { era: 'MID', subject: 'Close-up of modern MIG welding gun with gas feed beside an older stick electrode setup' },
       { era: 'FUT', subject: 'Modern tablet showing AI weld-quality inspection with flagged defect areas' },
       { era: 'FUT', subject: 'Welder programming a robot-welder arm via tablet with AI path suggestions' },
-      { era: 'FUT', subject: 'CARCKHÉtic wide shot of a modern welding workshop integrating craft and AI inspection' },
+      { era: 'FUT', subject: 'Cinematic wide shot of a modern welding workshop integrating craft and AI inspection' },
     ],
   },
 
@@ -895,7 +895,7 @@ const profissoes = [
       { era: 'MID', subject: 'Close-up of a modern airless paint spray gun beside a traditional roller' },
       { era: 'FUT', subject: 'Modern tablet showing AI room color-visualization with photos of a client living room' },
       { era: 'FUT', subject: 'Painter using an AI color-matching tool on a smartphone near a wall' },
-      { era: 'FUT', subject: 'CARCKHÉtic wide shot of a modern residential painting job integrating craft and AI preview' },
+      { era: 'FUT', subject: 'Cinematic wide shot of a modern residential painting job integrating craft and AI preview' },
     ],
   },
 
@@ -947,7 +947,7 @@ const profissoes = [
       { era: 'MID', subject: 'Close-up of a laser level projecting a red line across a construction wall' },
       { era: 'FUT', subject: 'Modern tablet showing AI construction-planning tool with materials-estimation visualization' },
       { era: 'FUT', subject: 'Bricklayer using an AI progress-monitoring drone app on a tablet at a construction site' },
-      { era: 'FUT', subject: 'CARCKHÉtic wide shot of a modern construction site integrating craft tradition and AI drone' },
+      { era: 'FUT', subject: 'Cinematic wide shot of a modern construction site integrating craft tradition and AI drone' },
     ],
   },
 
@@ -999,7 +999,7 @@ const profissoes = [
       { era: 'MID', subject: 'Close-up of a modern heat-activated shoe sole bonding machine' },
       { era: 'FUT', subject: 'Modern tablet showing AI custom-shoe design generator with 3D preview' },
       { era: 'FUT', subject: 'Cobbler using an AI foot-scan tool on a smartphone over a customer\'s foot' },
-      { era: 'FUT', subject: 'CARCKHÉtic wide shot of a modern cobbler shop integrating craft tradition and AI design' },
+      { era: 'FUT', subject: 'Cinematic wide shot of a modern cobbler shop integrating craft tradition and AI design' },
     ],
   },
 
@@ -1051,7 +1051,7 @@ const profissoes = [
       { era: 'MID', subject: 'A smartphone showing a client watch-order tracking app on a workbench' },
       { era: 'FUT', subject: 'Modern monitor showing AI watch-diagnosis tool with close-up movement analysis' },
       { era: 'FUT', subject: 'Watchmaker using AI parts-identification tool on a smartphone over a movement' },
-      { era: 'FUT', subject: 'CARCKHÉtic wide shot of a modern watch-repair shop integrating craft tradition and AI' },
+      { era: 'FUT', subject: 'Cinematic wide shot of a modern watch-repair shop integrating craft tradition and AI' },
     ],
   },
 
@@ -1106,7 +1106,7 @@ const profissoes = [
       { era: 'MID', subject: 'Close-up of a digital tachograph and electronic logbook in a modern truck' },
       { era: 'FUT', subject: 'Modern tablet showing AI route-optimization tool with real-time traffic and fuel data' },
       { era: 'FUT', subject: 'Trucker using AI driver-assistance tool on a cabin screen with highway visible' },
-      { era: 'FUT', subject: 'CARCKHÉtic wide shot of a modern brazilian highway with a truck driver integrating tradition and AI' },
+      { era: 'FUT', subject: 'Cinematic wide shot of a modern brazilian highway with a truck driver integrating tradition and AI' },
     ],
   },
 
@@ -1158,7 +1158,7 @@ const profissoes = [
       { era: 'MID', subject: 'A laptop showing remote simulator-based training during 2020s' },
       { era: 'FUT', subject: 'Modern cockpit tablet showing AI flight-planning with weather-routing overlay' },
       { era: 'FUT', subject: 'Pilot reviewing AI cockpit-assistant on an electronic flight bag tablet' },
-      { era: 'FUT', subject: 'CARCKHÉtic wide shot of a modern commercial cockpit integrating aviation tradition and AI' },
+      { era: 'FUT', subject: 'Cinematic wide shot of a modern commercial cockpit integrating aviation tradition and AI' },
     ],
   },
 
@@ -1210,7 +1210,7 @@ const profissoes = [
       { era: 'MID', subject: 'A laptop showing a remote ATC training simulator during 2020s' },
       { era: 'FUT', subject: 'Modern control screen showing AI traffic-conflict detection with highlighted interactions' },
       { era: 'FUT', subject: 'Controller reviewing AI predictive-routing tool on a control screen with calm focus' },
-      { era: 'FUT', subject: 'CARCKHÉtic wide shot of a modern ATC control tower integrating tradition and AI' },
+      { era: 'FUT', subject: 'Cinematic wide shot of a modern ATC control tower integrating tradition and AI' },
     ],
   },
 
@@ -1265,7 +1265,7 @@ const profissoes = [
       { era: 'MID', subject: 'A laptop showing a remote makeup consultation with a client on screen' },
       { era: 'FUT', subject: 'Modern tablet showing AI virtual makeup try-on simulator with live camera on client' },
       { era: 'FUT', subject: 'Makeup artist using an AI skin-tone and color-match tool on a smartphone' },
-      { era: 'FUT', subject: 'CARCKHÉtic wide shot of a modern makeup studio integrating artistry and AI tools' },
+      { era: 'FUT', subject: 'Cinematic wide shot of a modern makeup studio integrating artistry and AI tools' },
     ],
   },
 
@@ -1317,7 +1317,7 @@ const profissoes = [
       { era: 'MID', subject: 'A laptop showing a remote event-flower consultation during 2020s' },
       { era: 'FUT', subject: 'Modern tablet showing AI floral-design generator with 3D arrangement previews' },
       { era: 'FUT', subject: 'Florist using an AI flower-identification tool on a smartphone over a bouquet' },
-      { era: 'FUT', subject: 'CARCKHÉtic wide shot of a modern flower shop integrating floral craft and AI tools' },
+      { era: 'FUT', subject: 'Cinematic wide shot of a modern flower shop integrating floral craft and AI tools' },
     ],
   },
 
@@ -1369,7 +1369,7 @@ const profissoes = [
       { era: 'MID', subject: 'A laptop showing a remote cake design consultation during 2020s' },
       { era: 'FUT', subject: 'Modern tablet showing AI cake-design generator with 3D wedding cake preview' },
       { era: 'FUT', subject: 'Pastry chef reviewing AI 3D cake visualization on a tablet beside ingredients' },
-      { era: 'FUT', subject: 'CARCKHÉtic wide shot of a modern confectionery shop integrating craft tradition and AI' },
+      { era: 'FUT', subject: 'Cinematic wide shot of a modern confectionery shop integrating craft tradition and AI' },
     ],
   },
 
@@ -1421,7 +1421,7 @@ const profissoes = [
       { era: 'MID', subject: 'Close-up of a modern DAW on a laptop with waveforms of a track' },
       { era: 'FUT', subject: 'Modern monitor showing AI music-production and beat-generation tool with samples' },
       { era: 'FUT', subject: 'DJ using an AI stem-separation and mastering tool on a laptop in a studio' },
-      { era: 'FUT', subject: 'CARCKHÉtic wide shot of a modern production studio integrating vinyl tradition and AI' },
+      { era: 'FUT', subject: 'Cinematic wide shot of a modern production studio integrating vinyl tradition and AI' },
     ],
   },
 
@@ -1476,7 +1476,7 @@ const profissoes = [
       { era: 'MID', subject: 'Close-up of a drone hovering over a soybean field with a laptop nearby' },
       { era: 'FUT', subject: 'Modern tablet showing AI crop-health monitoring tool with satellite imagery overlay' },
       { era: 'FUT', subject: 'Agronomist using AI drone-imaging analysis on a tablet in a modern brazilian field' },
-      { era: 'FUT', subject: 'CARCKHÉtic wide shot of a modern brazilian farm integrating field tradition and AI' },
+      { era: 'FUT', subject: 'Cinematic wide shot of a modern brazilian farm integrating field tradition and AI' },
     ],
   },
 
@@ -1528,7 +1528,7 @@ const profissoes = [
       { era: 'MID', subject: 'Close-up of a camera-trap unit attached to a tree in the brazilian forest' },
       { era: 'FUT', subject: 'Modern tablet showing AI species-identification tool with analyzed sound waveforms' },
       { era: 'FUT', subject: 'Biologist using AI camera-trap analysis on a tablet in a modern field station' },
-      { era: 'FUT', subject: 'CARCKHÉtic wide shot of a modern brazilian research station integrating field and AI' },
+      { era: 'FUT', subject: 'Cinematic wide shot of a modern brazilian research station integrating field and AI' },
     ],
   },
 
@@ -1580,7 +1580,7 @@ const profissoes = [
       { era: 'MID', subject: 'Close-up of a simple sonar fish-finder on a modest fishing boat' },
       { era: 'FUT', subject: 'Modern boat tablet showing AI fish-population forecasting tool with satellite data' },
       { era: 'FUT', subject: 'Fisherman using an AI sonar fish-finder on a boat tablet at sunrise' },
-      { era: 'FUT', subject: 'CARCKHÉtic wide shot of a modern brazilian fishing village integrating tradition and AI' },
+      { era: 'FUT', subject: 'Cinematic wide shot of a modern brazilian fishing village integrating tradition and AI' },
     ],
   },
 ];

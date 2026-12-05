@@ -294,7 +294,7 @@ function templateBiasGuidance(template) {
     return 'BIAS DE VISUAL_TYPE: maioria text_card com card_title curto e impactante. Use photo apenas em punch_hook. Foco no peso da palavra escrita.';
   }
   if (t === 'brand_film') {
-    return 'BIAS DE VISUAL_TYPE: maioria photo, texto minimal (só keyword). Atmosfera cARCKHÉtográfica, deixa a imagem respirar.';
+    return 'BIAS DE VISUAL_TYPE: maioria photo, texto minimal (só keyword). Atmosfera cinematográfica, deixa a imagem respirar.';
   }
   if (t === 'explainer') {
     return 'BIAS DE VISUAL_TYPE: 2-3 cenas list com list_items numerados (3 a 5 items cada). Use text_card pra contexto entre listas.';

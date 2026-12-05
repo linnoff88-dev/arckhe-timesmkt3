@@ -125,7 +125,7 @@ IMAGE_PROVIDER=brand           # ou: kie, pollinations, pexels
 ├─────────────────────────────────────────────────────────┤
 │  STAGE 3 — Video                                        │
 │  Quick: slideshow 10-20s (sempre roda)                  │
-│  Pro: 30-70s carckhetografico (sob demanda)              │
+│  Pro: 30-70s cinematografico (sob demanda)              │
 │    Narracao → Photography Dir → Scene Plan → Render     │
 │  [APROVACAO]                                            │
 ├─────────────────────────────────────────────────────────┤

@@ -1,7 +1,7 @@
 {
   "styles": {
     "01_hero_film": {
-      "label": "CARCKHÉtográfico de Marca (Hero Film)",
+      "label": "Cinematográfico de Marca (Hero Film)",
       "remotion": {
         "easing": "Easing.inOut(Easing.quad)",
         "spring": { "mass": 1, "stiffness": 40, "damping": 20 },
@@ -261,7 +261,7 @@
           "comment": "Pulso orgânico — substitui zoom linear mecânico",
           "scale_noise": { "type": "perlin", "amplitude": 0.02, "frequency": "low" },
           "rotation_noise": { "amplitude": 0.1, "unit": "degrees" },
-          "effect": "sensaçêo de bastidores/cARCKHÉ, mesmo em imagens estáticas"
+          "effect": "sensaçêo de bastidores/cinema, mesmo em imagens estáticas"
         },
 
         "glitch_transitions": {

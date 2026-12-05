@@ -125,7 +125,7 @@ Cada agente tem sua spec detalhada no respectivo `SKILL.md` — ler o SKILL.md p
 | 4 | Platform Agents (6x) | `doc/agentes-distribuicao.md` | `platforms/{instagram,youtube,tiktok,facebook,threads,linkedin}.{json,md}` |
 | 5 | Distribution | `skills/distribution-agent/SKILL.md` | `media_urls.json` + `Publish <task_name> <date>.md` (upload Supabase, posta só se o Publish MD for referenciado pelo nome) |
 
-**Art direction de vídeo:** `skills/video-art-direction/SKILL.md` provê 12 presets visuais (cARCKHÉtic, editorial, bold, minimal, etc.) usados por Quick e Pro.
+**Art direction de vídeo:** `skills/video-art-direction/SKILL.md` provê 12 presets visuais (cinematic, editorial, bold, minimal, etc.) usados por Quick e Pro.
 
 **Regra fixa de imagens geradas via API:** imagens de modelos (KIE/z-image) devem ser **limpas de texto** — texto sempre sobreposto via HTML/CSS na montagem, nunca embutido na geraçêo.
 

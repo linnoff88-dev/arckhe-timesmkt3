@@ -674,7 +674,7 @@ CRITICAL RULES:
       if (photoQuality === 'premium') {
         photoDirPrompt = `You are the Photography Director (Diretor de Fotografia). Follow the skill defined in skills/photography-director/SKILL.md exactly.
 
-You think like a CARCKHÉTOGRAPHER. You define the complete visual language BEFORE the editor creates the scene plan.
+You think like a CinemaTOGRAPHER. You define the complete visual language BEFORE the editor creates the scene plan.
 
 Task: Create the photography plan for ${video_count} video(s) — "${task_name}" campaign.
 Platforms: ${platform_targets.join(', ')}
@@ -750,7 +750,7 @@ ${narrationNote}
 ${imageListForPhoto}
 
 ═══ PHOTOGRAPHY PLAN RULES ═══
-1. Choose 1 of 12 style presets: neon_futurista, warm_lifestyle, corporate_clean, bold_pop, minimal_zen, dark_cARCKHÉtic, pastel_soft, retro_vintage, nature_organic, urban_street, luxury_gold, editorial_documentary
+1. Choose 1 of 12 style presets: neon_futurista, warm_lifestyle, corporate_clean, bold_pop, minimal_zen, dark_cinematic, pastel_soft, retro_vintage, nature_organic, urban_street, luxury_gold, editorial_documentary
 2. Default format is 9:16. Only use 1:1 or 16:9 if explicitly requested in the payload/platform plan.
 3. For each shot define: framing (extreme-close-up/close-up/medium-shot/wide-shot/detail-shot/overhead), motion (push-in/pull-out/pan-right/drift/ken-burns-in/zoom-in/breathe/parallax-zoom), mood, image file, text_overlay (max 6 words)
 4. Classify each image: "clean" (no text) or "has_text" (has text/logo) or "unsuitable"
@@ -914,13 +914,13 @@ Your scene plan MUST follow this visual_type distribution:
 Structure: hook (text_card) → context (photo) → point 1 (text_card) → evidence (chart) → point 2 (text_card) → photo → CTA (text_card)
 CRITICAL: Text cards should have large, bold typography that carries the story forward. Each card = one impactful statement.`,
       brand_film: `
-TEMPLATE: brand_film — CARCKHÉtic, photo-dominant
+TEMPLATE: brand_film — Cinematic, photo-dominant
 Your scene plan MUST follow this visual_type distribution:
-- ~70% of scenes: "photo" (cARCKHÉtic photography with strong motion)
+- ~70% of scenes: "photo" (cinematic photography with strong motion)
 - ~20% of scenes: "text_card" (minimal, elegant text moments)
 - ~10% of scenes: "chart" (only when critical data is narrated)
 Structure: hook (photo) → story sequence (photo × 4-6) → insight (text_card) → data (chart) → story (photo × 3-4) → CTA (text_card)
-CRITICAL: This is a cARCKHÉtic template — photos MUST have varied motion (zoom_in, pan_right, ken-burns, etc.). Text cards should be minimal and elegant.`,
+CRITICAL: This is a cinematic template — photos MUST have varied motion (zoom_in, pan_right, ken-burns, etc.). Text cards should be minimal and elegant.`,
     };
 
     const templateBlock = TEMPLATE_INSTRUCTIONS[templateName] || TEMPLATE_INSTRUCTIONS.auto;
@@ -1002,7 +1002,7 @@ AUDIO-VISUAL SYNC (CRITICAL):
 
 CAROUSEL/BANNER BAN (CRITICAL):
 - NEVER use images from ads/ (carousel, banner, static ad images) in video pro
-- Video pro is CARCKHÉTIC — use ONLY raw photographic images (imgs/, assets/, API-generated)
+- Video pro is CinemaTIC — use ONLY raw photographic images (imgs/, assets/, API-generated)
 - If photography_plan references an ads/ image, SKIP it and use a photographic alternative
 - Only exception: payload contains "carousel_in_video": true explicitly
 
@@ -1017,7 +1017,7 @@ TYPOGRAPHY — MAGAZINE EDITORIAL STYLE:
 
 GLOBAL VIDEO SETTINGS — include these top-level fields in the scene plan JSON:
 - "color_grading": { "gamma": 1.05, "saturate": 1.1, "contrast": 1.15, "hueRotate": 10 } — unified color across ALL scenes ("same camera, same day")
-- "film_grain": { "intensity": 0, "monochromatic": true, "lightLeak": false } — cARCKHÉtic grain + light leaks
+- "film_grain": { "intensity": 0, "monochromatic": true, "lightLeak": false } — cinematic grain + light leaks
 - "organic_shake": { "amplitude": 2, "frequency": 1 } — subtle hand-held feel (set amplitude 1-2 for premium, 3-5 for UGC)
 - Adjust values based on style_preset from Photography Director. For tech/futuristic: higher contrast, bluer hue. For warm/lifestyle: lower contrast, warmer grain.
 
@@ -1357,7 +1357,7 @@ Then print: [VIDEO_APPROVAL_NEEDED] ${output_dir}`;
           const mood = moodMap[sceneType] || moodMap.solution;
           const refGuide = refImages.length > 0 ? 'Based on the reference image, transform and adapt: ' : '';
           const refSuffix = refImages.length > 0 ? ' Maintain core visual elements and color palette from reference.' : '';
-          const rawPrompt = `${refGuide}${scene.image_prompt}. ${mood}. vertical 9:16.${colorHint} CARCKHÉtic lighting, photorealistic.${refSuffix} No text, no words, no watermark.`;
+          const rawPrompt = `${refGuide}${scene.image_prompt}. ${mood}. vertical 9:16.${colorHint} Cinematic lighting, photorealistic.${refSuffix} No text, no words, no watermark.`;
           const finalPrompt = rawPrompt.length > 490 ? rawPrompt.slice(0, 487) + '...' : rawPrompt;
 
           log(output_dir, 'video_pro', `Generating image ${promptMap.size + 1} for video_${idx}: ${scene.image_prompt.slice(0, 80)}`);

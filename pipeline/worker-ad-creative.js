@@ -383,7 +383,7 @@ After saving, print: [PROMPTS_DONE]`;
 
         // Final fallback if Claude failed
         if (sceneDescriptions.filter(Boolean).length === 0) {
-          const fallbackDesc = briefContext.includes('metaphor') ? 'professional cARCKHÉtic scene' : 'modern tech workspace, dramatic lighting';
+          const fallbackDesc = briefContext.includes('metaphor') ? 'professional cinematic scene' : 'modern tech workspace, dramatic lighting';
           for (let si = 0; si < image_count; si++) {
             const purposes = ['hook', 'solution', 'solution', 'social_proof', 'cta'];
             scenePurposes.push(purposes[si % purposes.length]);
