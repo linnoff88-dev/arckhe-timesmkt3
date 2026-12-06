@@ -575,7 +575,7 @@ Outros exemplos:
 
 ```text
 fonte pasta prj/arckhe/imgs/site
-fonte screenshot https://arckhe.com.br https://app.https://linnoff88-dev.github.io/arckhe-timesmkt3
+fonte screenshot https://arckhe.com.br https://linnoff88-dev.github.io/arckhe-timesmkt3/
 fonte brand
 ```
 
