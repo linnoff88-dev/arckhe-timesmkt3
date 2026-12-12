@@ -93,9 +93,9 @@ const videos = [
       { tipo: 'cta', img: 'conviteARCKHÉp.png', text: 'ARCKHÉ AI', cam: 'breathe', textAnim: 'scale-up', pos: 'center', overlay: 'dark' },
     ],
   },
-  // ── VIDEO 07: Hero CARCKHÉtic — pan sweeps, dramatic overlays ──
+  // ── VIDEO 07: Hero CINEMAtic — pan sweeps, dramatic overlays ──
   {
-    id: 'video07_hero_cARCKHÉtic',
+    id: 'video07_hero_cinematic',
     scenes: [
       { tipo: 'hook', img: 'ARCKHÉclub1.jpg', text: 'Todo empreendedor\ncomeça sozinho.', cam: 'pan-left', textAnim: 'blur-in', pos: 'top', overlay: 'dark' },
       { tipo: 'call', img: 'neimaldaner.jpg', text: 'Mas a grandeza\nexige comunidade.', cam: 'pan-right', textAnim: 'per-word', pos: 'bottom', overlay: 'warm' },
